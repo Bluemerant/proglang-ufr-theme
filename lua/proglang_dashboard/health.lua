@@ -17,6 +17,21 @@ local function kitty_terminal()
     return term:find("kitty", 1, true) ~= nil or term:find("ghostty", 1, true) ~= nil
 end
 
+---Resolve a logo source to "url", "local" or nil.
+local function source(path)
+    if type(path) ~= "string" or path == "" then
+        return nil
+    end
+    if path:match("^https?://") then
+        return "url"
+    end
+    local expanded = vim.fn.expand(path)
+    if expanded:sub(1, 1) == "/" then
+        return vim.fn.filereadable(expanded) == 1 and "local" or nil
+    end
+    return vim.api.nvim_get_runtime_file(path, false)[1] and "local" or nil
+end
+
 function M.check()
     vim.health.start("proglang_dashboard")
 
@@ -40,25 +55,46 @@ function M.check()
         vim.health.info("Works in Ghostty, Kitty and WezTerm; otherwise the text wordmark is used")
     end
 
-    if has("curl") then
-        vim.health.ok("curl found")
-    else
-        vim.health.warn("curl not found — remote logo URLs cannot be downloaded")
+    local dashboard = require("proglang_dashboard")
+    local logo = dashboard.config.logo
+    local needs_remote = false
+
+    if logo == false then
+        vim.health.ok("image logo disabled (logo = false)")
+    elseif type(logo) == "table" then
+        local parts = {}
+        for variant, path in pairs(logo) do
+            local kind = source(path)
+            parts[#parts + 1] = ("%s=%s"):format(variant, kind or "missing")
+            if kind ~= "local" then
+                needs_remote = true
+            end
+        end
+        table.sort(parts)
+        vim.health.info("logo sources: " .. table.concat(parts, ", "))
+    elseif type(logo) == "string" then
+        local kind = source(logo)
+        vim.health.info("logo source: " .. (kind or "missing"))
+        needs_remote = kind ~= "local"
     end
 
-    if has("rsvg-convert") then
-        vim.health.ok("rsvg-convert found (sharpest SVG rasterisation)")
-    elseif has("magick") or has("convert") then
-        vim.health.warn("rsvg-convert not found — falling back to ImageMagick")
-        vim.health.info(
-            "Install librsvg for sharper output: macOS `brew install librsvg`, Debian `apt install librsvg2-bin`"
-        )
+    if needs_remote then
+        if has("curl") then
+            vim.health.ok("curl found")
+        else
+            vim.health.warn("curl not found — remote logo URLs cannot be downloaded")
+        end
+        if has("rsvg-convert") then
+            vim.health.ok("rsvg-convert found (sharpest SVG rasterisation)")
+        elseif has("magick") or has("convert") then
+            vim.health.warn("rsvg-convert not found — falling back to ImageMagick")
+        else
+            vim.health.error("No SVG rasteriser found — remote SVG logos fall back to text")
+            vim.health.info("macOS: brew install librsvg imagemagick")
+            vim.health.info("Debian/Ubuntu: sudo apt install librsvg2-bin imagemagick")
+        end
     else
-        vim.health.error("No SVG rasteriser found — remote SVG logos fall back to text")
-        vim.health.info("macOS: brew install librsvg imagemagick")
-        vim.health.info("Debian/Ubuntu: sudo apt install librsvg2-bin imagemagick")
-        vim.health.info("Fedora: sudo dnf install librsvg2-tools ImageMagick")
-        vim.health.info("Arch: sudo pacman -S librsvg imagemagick")
+        vim.health.ok("using bundled/local logos; no curl or SVG rasteriser needed")
     end
 
     if has("magick") or has("convert") then

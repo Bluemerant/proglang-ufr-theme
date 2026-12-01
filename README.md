@@ -16,8 +16,8 @@ dashboard.
 
 > **Unofficial.** Not affiliated with or endorsed by the University of Freiburg.
 > The palette follows the university's corporate design colours and the ProgLang
-> site's CSS. The logo URLs point at `proglang.github.io`; no artwork is bundled
-> in this repository. Check the site's terms before reusing the logo.
+> site's CSS. The two logo PNGs in `img/` come from proglang.github.io so the
+> dashboard works offline; check the site's terms before reusing the artwork.
 
 ## Installation
 
@@ -122,20 +122,22 @@ Features:
 - Buffer-local single-key menu (files, recent, grep, config, sessions, lazy)
 - Auto-opens on an empty buffer; `:Dashboard` opens it any time
 - Optional light/dark logo variants, chosen from `vim.o.background`
-- Remote SVGs are downloaded once to `stdpath("cache")` and rasterised to PNG
-  at the display resolution (`rsvg-convert` preferred, ImageMagick fallback;
-  then the SVG, then a text wordmark)
+- Bundled light/dark PNGs by default (no network or SVG rasteriser needed);
+  `logo` can still be an `http(s)` URL, which is downloaded once to
+  `stdpath("cache")` and rasterised (`rsvg-convert` preferred, ImageMagick
+  fallback)
 - Sizing adapts to the window; restores window options when you leave
 - Picker auto-detects Snacks → Telescope → `vim.ui`
 
 ### Requirements
 
 - Neovim 0.10+
+- The default logos are bundled in `img/`, so no download or SVG rasteriser is
+  needed.
 - Optional, for the image logo:
   - [`3rd/image.nvim`](https://github.com/3rd/image.nvim)
   - a Kitty-graphics terminal (Ghostty, Kitty, WezTerm)
   - ImageMagick (image.nvim's `magick_cli` processor)
-  - `curl` and `rsvg-convert` (or ImageMagick) to rasterise the SVG URLs
 - Without these the dashboard still works and shows the `progλang` text wordmark.
 
 ```lua
@@ -146,7 +148,10 @@ Features:
 }
 ```
 
-| OS | Install |
+Only if you override `logo` with an `http(s)` URL do you also need `curl` and
+`rsvg-convert` (or ImageMagick) to fetch and rasterise the SVGs:
+
+| OS | Install (URL logos only) |
 |---|---|
 | macOS | `brew install librsvg imagemagick` |
 | Debian/Ubuntu | `sudo apt install librsvg2-bin imagemagick` |
@@ -154,11 +159,8 @@ Features:
 | Arch | `sudo pacman -S librsvg imagemagick` |
 | Windows | `winget install ImageMagick.ImageMagick` (librsvg via MSYS2 for `rsvg-convert`) |
 
-`curl` ships with macOS, most Linux distributions, and Windows 10+.
-
 Run `:checkhealth proglang_dashboard` (or `:checkhealth proglang`) to see what
-is missing. `:DashboardClearCache` removes the downloaded/rasterised logos so
-the next render fetches them again.
+is missing. `:DashboardClearCache` removes downloaded/rasterised URL logos.
 
 ### Dashboard options
 
@@ -167,8 +169,8 @@ the next render fetches them again.
     subtitle = "",
     auto_open = true,
     logo = {
-        light = "https://proglang.github.io/img/proglang-logo-light.svg",
-        dark = "https://proglang.github.io/img/proglang-logo-dark.svg",
+        light = "img/proglang-logo-light@2x.png",
+        dark = "img/proglang-logo-dark@2x.png",
     },
     logo_aspect = 944 / 483,
     logo_max_width = 52,

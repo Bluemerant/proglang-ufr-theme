@@ -15,9 +15,11 @@ local defaults = {
     buffer_name = "dashboard",
     auto_open = true,
     -- Local path, runtime-path relative path, URL, or false to disable.
+    -- The PNGs ship with the plugin, so the default needs no network or
+    -- SVG rasteriser. Override with an http(s) URL to fetch them instead.
     logo = {
-        light = "https://proglang.github.io/img/proglang-logo-light.svg",
-        dark = "https://proglang.github.io/img/proglang-logo-dark.svg",
+        light = "img/proglang-logo-light@2x.png",
+        dark = "img/proglang-logo-dark@2x.png",
     },
     logo_aspect = 944 / 483,
     logo_max_width = 52,
@@ -36,6 +38,12 @@ local defaults = {
 }
 
 M.config = vim.deepcopy(defaults)
+
+-- Used when a bundled/local logo cannot be read (e.g. only `lua/` was copied).
+local LOGO_FALLBACK = {
+    light = "https://proglang.github.io/img/proglang-logo-light.svg",
+    dark = "https://proglang.github.io/img/proglang-logo-dark.svg",
+}
 
 local LOGO_IDS = { "proglang-dashboard-light", "proglang-dashboard-dark" }
 local NAMESPACE = vim.api.nvim_create_namespace("ProgLangDashboard")
@@ -186,7 +194,11 @@ local function logo_for_background()
     end
     if type(logo) == "table" then
         local variant = vim.o.background == "light" and "light" or "dark"
-        return resolve_logo(logo[variant] or logo.dark or logo.light)
+        local path = resolve_logo(logo[variant] or logo.dark or logo.light)
+        if not path then
+            path = resolve_logo(LOGO_FALLBACK[variant])
+        end
+        return path
     end
 end
 

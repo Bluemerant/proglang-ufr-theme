@@ -8,7 +8,8 @@ require("proglang_dashboard").setup({ opts })
 Options (defaults shown): >
     subtitle         = ""
     auto_open        = true
-    logo             = { light = "https://…light.svg", dark = "https://…dark.svg" }
+    logo             = { light = "img/proglang-logo-light@2x.png",
+                         dark  = "img/proglang-logo-dark@2x.png" }
     logo_aspect      = 944 / 483
     logo_max_width   = 52
     footer           = nil
@@ -31,9 +32,10 @@ COMMANDS                                         *proglang_dashboard-commands*
 NOTES                                               *proglang_dashboard-notes*
 
 The image logo needs image.nvim, a Kitty-graphics terminal, and ImageMagick;
-otherwise a text wordmark is used. Remote logos are downloaded to
-stdpath("cache") and rasterised at the display resolution (rsvg-convert
-preferred, ImageMagick fallback). Run |:checkhealth| proglang_dashboard to see
-what is missing.
+otherwise a text wordmark is used. The default light/dark PNGs are bundled in
+img/, so no download or SVG rasteriser is needed. If `logo` is set to an
+http(s) URL, it is downloaded to stdpath("cache") and rasterised at the display
+resolution (rsvg-convert preferred, ImageMagick fallback). Run |:checkhealth|
+proglang_dashboard to see what is missing.
 
 vim:tw=78:ts=8:noet:ft=help:norl:
