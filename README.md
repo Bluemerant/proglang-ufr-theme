@@ -290,7 +290,7 @@ in Uni green.
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.1.0.vsix
+code --install-extension proglang-ufr-theme-0.1.1.vsix
 ```
 
 The theme JSON is generated from the Neovim palette, so both stay in sync:

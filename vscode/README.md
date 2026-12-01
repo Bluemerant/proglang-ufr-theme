@@ -1,5 +1,7 @@
 # ProgLang UFR Theme for VS Code
 
+![progλang](icon.png)
+
 The same Uni Freiburg colourschemes as the Neovim plugin, packaged as a VS Code
 extension. Every base theme has an **Outlined** variant whose border and
 outline colors across the whole UI (navigation, editor search/highlights,
@@ -22,7 +24,7 @@ and Neovim palettes stay in sync.
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.1.0.vsix
+code --install-extension proglang-ufr-theme-0.1.1.vsix
 ```
 
 Then pick a theme with **Preferences: Color Theme** (`Ctrl/Cmd+K Ctrl/Cmd+T`).
