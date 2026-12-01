@@ -215,8 +215,6 @@ local function iterm_color(name, hex)
             <real>1.0</real>
             <key>Blue Component</key>
             <real>%.10f</real>
-            <key>Color Space</key>
-            <string>sRGB</string>
             <key>Green Component</key>
             <real>%.10f</real>
             <key>Red Component</key>
