@@ -20,4 +20,4 @@ nvim --headless --clean \
     -c "lua assert(vim.bo.filetype == 'dashboard', 'dashboard did not open')" \
     -c q
 
-echo "proglang.nvim: colourschemes and dashboard OK"
+echo "proglang-ufr-theme: colourschemes and dashboard OK"

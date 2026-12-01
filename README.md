@@ -1,6 +1,6 @@
-# proglang.nvim
+# proglang-ufr-theme
 
-[![CI](https://github.com/Bluemerant/proglang.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang.nvim/actions/workflows/ci.yml)
+[![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
 Uni Freiburg colourschemes for Neovim, plus an optional full-screen dashboard
 with a progλang logo.
@@ -25,7 +25,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-    "Bluemerant/proglang.nvim",
+    "Bluemerant/proglang-ufr-theme",
     lazy = false,
     priority = 1000,
     main = "proglang",
@@ -39,7 +39,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 Colourscheme only (no aggregator needed):
 
 ```lua
-{ "Bluemerant/proglang.nvim", lazy = false, priority = 1000 }
+{ "Bluemerant/proglang-ufr-theme", lazy = false, priority = 1000 }
 ```
 
 then `:colorscheme unidark`.
@@ -163,7 +163,7 @@ Commands: `:Dashboard`. Default keys: `r` recent, `f` files, `g` grep,
 
 ```lua
 {
-    "Bluemerant/proglang.nvim",
+    "Bluemerant/proglang-ufr-theme",
     lazy = false,
     priority = 1000,
     main = "proglang",

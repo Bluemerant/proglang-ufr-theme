@@ -1,4 +1,4 @@
-*proglang.nvim*  Uni Freiburg colourschemes and an optional dashboard
+*proglang-ufr-theme* *proglang.nvim*  Uni Freiburg colourschemes and an optional dashboard
 
 This repository ships two independent modules:
 

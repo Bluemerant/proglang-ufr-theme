@@ -1,4 +1,4 @@
--- proglang.nvim — Uni Freiburg colourschemes and an optional dashboard.
+-- proglang-ufr-theme — Uni Freiburg colourschemes and an optional dashboard.
 --
 -- Each half can be used on its own:
 --   require("proglang_colors")    four colourschemes
