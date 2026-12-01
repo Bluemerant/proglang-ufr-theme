@@ -17,37 +17,37 @@ Color=93,107,173
 Color=0,0,74
 
 [Color0]
-Color=255,255,255
+Color=0,0,0
 
 [Color0Intense]
-Color=175,177,216
+Color=93,107,173
 
 [Color1]
 Color=181,39,49
 
 [Color1Intense]
-Color=181,39,49
+Color=255,82,82
 
 [Color2]
 Color=0,122,99
 
 [Color2Intense]
-Color=0,122,99
+Color=0,160,130
 
 [Color3]
 Color=143,107,48
 
 [Color3Intense]
-Color=143,107,48
+Color=255,142,0
 
 [Color4]
 Color=52,74,154
 
 [Color4Intense]
-Color=52,74,154
+Color=0,48,242
 
 [Color5]
-Color=181,39,49
+Color=157,0,236
 
 [Color5Intense]
 Color=157,0,236
@@ -56,13 +56,13 @@ Color=157,0,236
 Color=9,105,218
 
 [Color6Intense]
-Color=9,105,218
+Color=64,196,255
 
 [Color7]
-Color=0,0,0
+Color=175,177,216
 
 [Color7Intense]
-Color=0,0,0
+Color=255,255,255
 
 [General]
 Description=Uni Light

@@ -22,24 +22,45 @@ local function hex_to_rgb(hex)
 end
 
 local function ansi(t)
-    local dark = t.background == "dark"
+    if t.background == "dark" then
+        return {
+            t.bg,
+            t.error,
+            t.ok,
+            t.warn,
+            t.accent,
+            t.constant,
+            t.info,
+            t.fg,
+            t.subtle,
+            t.error,
+            t.ok,
+            p.gelb60,
+            p.blau40,
+            t.preproc,
+            t.info,
+            p.weiss,
+        }
+    end
+
+    -- Light: stronger, higher-contrast ANSI palette.
     return {
-        t.bg,
-        t.error,
-        t.ok,
-        t.warn,
-        t.accent,
-        t.constant,
-        t.info,
-        t.fg,
-        t.subtle,
-        t.error,
-        t.ok,
-        dark and p.gelb60 or t.warn,
-        dark and p.blau40 or p.blau,
-        t.preproc,
-        t.info,
-        dark and p.weiss or t.fg,
+        t.fg, -- 0 black
+        t.error, -- 1 red
+        t.ok, -- 2 green
+        t.warn, -- 3 yellow
+        t.accent, -- 4 blue
+        t.preproc, -- 5 magenta
+        t.info, -- 6 cyan
+        t.border, -- 7 white
+        t.muted, -- 8 bright black
+        p.rot, -- 9 bright red
+        p.gruen, -- 10 bright green
+        p.orange, -- 11 bright yellow
+        t.func, -- 12 bright blue
+        p.lila, -- 13 bright magenta
+        p.cyan, -- 14 bright cyan
+        p.weiss, -- 15 bright white
     }
 end
 
@@ -335,13 +356,13 @@ setopt prompt_subst
 
 autoload -Uz add-zsh-hook vcs_info
 add-zsh-hook precmd vcs_info
-zstyle ':vcs_info:git:*' formats ' %F{magenta}(%b)%f'
+zstyle ':vcs_info:git:*' formats ' %F{13}(%b)%f'
 
 PROMPT='
-%F{green}%n%f@%F{blue}%m%f %F{yellow}%~%f${vcs_info_msg_0_}
-%(?.%F{green}λ%f.%F{red}λ%f) '
+%F{10}%n%f@%F{4}%m%f %F{11}%~%f${vcs_info_msg_0_}
+%(?.%F{10}λ%f.%F{9}λ%f) '
 
-RPROMPT='%F{cyan}%D{%H:%M}%f'
+RPROMPT='%F{6}%D{%H:%M}%f'
 ]]
 
 for _, name in ipairs(colors.names()) do
