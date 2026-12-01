@@ -30,5 +30,10 @@ jobs:
           ./scripts/generate-vscode.sh
           git diff --exit-code -- vscode/themes
 
+      - name: Terminal themes in sync
+        run: |
+          ./scripts/generate-terminals.sh
+          git diff --exit-code -- terminals
+
       - name: Smoke test
         run: sh scripts/test.sh

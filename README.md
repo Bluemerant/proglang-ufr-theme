@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
-Uni Freiburg colourschemes for Neovim and VS Code, plus an optional full-screen
-dashboard with a progλang logo.
+Uni Freiburg colourschemes for Neovim, VS Code, terminals and OpenCode, plus an
+optional full-screen dashboard with a progλang logo.
 
 The repo ships three independent modules:
 
@@ -282,8 +282,10 @@ Commands: `:Dashboard`, `:DashboardClearCache`. Default keys: `r` recent, `f` fi
 
 ## VS Code
 
-`vscode/` is a VS Code extension with the same four themes: **Uni Dark**,
-**Uni Light**, **Uni Very Dark** and **Uni Very Light**.
+`vscode/` is a VS Code extension with the same themes plus an **Outlined**
+variant of each one: **Uni Dark**, **Uni Light**, **Uni Very Dark**,
+**Uni Very Light**, and their `(Outlined)` versions with structural separators
+in Uni green.
 
 ```sh
 cd vscode
@@ -296,6 +298,22 @@ The theme JSON is generated from the Neovim palette, so both stay in sync:
 ```sh
 scripts/generate-vscode.sh
 ```
+
+## Terminal themes
+
+`terminals/` contains generated schemes for Alacritty, Kitty, WezTerm, Ghostty,
+iTerm2, Windows Terminal, Xresources and Konsole, plus an oh-my-zsh prompt. See
+`terminals/README.md` for install steps. Regenerate with:
+
+```sh
+scripts/generate-terminals.sh
+```
+
+## OpenCode
+
+`opencode/themes/` contains the four OpenCode TUI themes. Copy them to
+`~/.config/opencode/themes/` and select one with `/theme` (or the `theme` entry
+in your config). See `opencode/README.md`.
 
 ## Development
 

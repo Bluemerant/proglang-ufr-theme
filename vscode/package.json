@@ -49,6 +49,26 @@
                 "label": "Uni Very Light",
                 "uiTheme": "vs",
                 "path": "./themes/univerylight.json"
+            },
+            {
+                "label": "Uni Dark (Outlined)",
+                "uiTheme": "vs-dark",
+                "path": "./themes/unidark-outlined.json"
+            },
+            {
+                "label": "Uni Light (Outlined)",
+                "uiTheme": "vs",
+                "path": "./themes/unilight-outlined.json"
+            },
+            {
+                "label": "Uni Very Dark (Outlined)",
+                "uiTheme": "vs-dark",
+                "path": "./themes/univerydark-outlined.json"
+            },
+            {
+                "label": "Uni Very Light (Outlined)",
+                "uiTheme": "vs",
+                "path": "./themes/univerylight-outlined.json"
             }
         ]
     }

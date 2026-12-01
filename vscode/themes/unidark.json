@@ -145,6 +145,8 @@
     "listFilterWidget.background": "#080c56",
     "listFilterWidget.noMatchesOutline": "#ff5252",
     "listFilterWidget.outline": "#344A9A",
+    "menu.border": "#344A9A",
+    "menu.separatorBackground": "#344A9A",
     "merge.commonHeaderBackground": "#2d1626",
     "merge.currentHeaderBackground": "#101445",
     "merge.incomingHeaderBackground": "#002b1a",
@@ -253,6 +255,7 @@
     "titleBar.border": "#344A9A",
     "titleBar.inactiveBackground": "#080c56",
     "titleBar.inactiveForeground": "#868DC2",
+    "widget.border": "#344A9A",
     "widget.shadow": "#00000055",
     "window.activeBorder": "#00a082",
     "window.inactiveBorder": "#344A9A"

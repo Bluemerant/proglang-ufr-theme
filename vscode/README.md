@@ -1,12 +1,14 @@
 # ProgLang UFR Theme for VS Code
 
-The same four Uni Freiburg colourschemes as the Neovim plugin, packaged as a
-VS Code extension:
+The same Uni Freiburg colourschemes as the Neovim plugin, packaged as a VS Code
+extension. Every base theme has an **Outlined** variant whose structural
+separators (sidebar, panel, editor group, tabs, inputs, popups, terminal) use
+Uni green:
 
-- **Uni Dark** (`unidark`)
-- **Uni Light** (`unilight`)
-- **Uni Very Dark** (`univerydark`)
-- **Uni Very Light** (`univerylight`)
+- **Uni Dark** (`unidark`) / **Uni Dark (Outlined)** (`unidark-outlined`)
+- **Uni Light** (`unilight`) / **Uni Light (Outlined)** (`unilight-outlined`)
+- **Uni Very Dark** (`univerydark`) / **Uni Very Dark (Outlined)** (`univerydark-outlined`)
+- **Uni Very Light** (`univerylight`) / **Uni Very Light (Outlined)** (`univerylight-outlined`)
 
 The theme JSON is generated from `lua/proglang_colors/init.lua`, so the VS Code
 and Neovim palettes stay in sync.

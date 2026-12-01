@@ -1,0 +1,33 @@
+# Uni Very Light — Alacritty
+
+[colors.primary]
+background = "#ffffff"
+foreground = "#000000"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#000000"
+
+[colors.selection]
+text = "#00004a"
+background = "#D7D8EC"
+
+[colors.normal]
+black = "#ffffff"
+red = "#b52731"
+green = "#007a63"
+yellow = "#8f6b30"
+blue = "#344A9A"
+magenta = "#b52731"
+cyan = "#0969da"
+white = "#000000"
+
+[colors.bright]
+black = "#AFB1D8"
+red = "#b52731"
+green = "#007a63"
+yellow = "#8f6b30"
+blue = "#344A9A"
+magenta = "#9d00ec"
+cyan = "#0969da"
+white = "#000000"

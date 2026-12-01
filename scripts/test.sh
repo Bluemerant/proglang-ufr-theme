@@ -37,7 +37,44 @@ if command -v jq >/dev/null 2>&1; then
     for theme in vscode/themes/*.json; do
         jq -e '.type and .colors and .tokenColors' "$theme" >/dev/null
     done
-    jq -e '.contributes.themes | length == 4' vscode/package.json >/dev/null
+    jq -e '.contributes.themes | length == 8' vscode/package.json >/dev/null
 fi
 
-echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard and VS Code themes OK"
+# Terminal themes
+for scheme in unilight unidark univerylight univerydark; do
+    for path in \
+        "terminals/alacritty/$scheme.toml" \
+        "terminals/kitty/$scheme.conf" \
+        "terminals/wezterm/$scheme.lua" \
+        "terminals/ghostty/$scheme.conf" \
+        "terminals/iterm2/$scheme.itermcolors" \
+        "terminals/windows-terminal/$scheme.json" \
+        "terminals/xresources/$scheme.Xresources" \
+        "terminals/konsole/$scheme.colorscheme"; do
+        test -f "$path" || { echo "missing $path"; exit 1; }
+    done
+done
+test -f terminals/oh-my-zsh/proglang.zsh-theme
+python3 - <<'PY'
+import glob, json, plistlib, tomllib
+
+for f in glob.glob("terminals/alacritty/*.toml"):
+    tomllib.load(open(f, "rb"))
+for f in glob.glob("terminals/windows-terminal/*.json"):
+    json.load(open(f))
+for f in glob.glob("terminals/iterm2/*.itermcolors"):
+    plistlib.load(open(f, "rb"))
+PY
+
+# OpenCode themes
+python3 - <<'PY'
+import glob, json
+
+files = glob.glob("opencode/themes/*.json")
+assert len(files) == 4, files
+for f in files:
+    theme = json.load(open(f))
+    assert theme.get("$schema") and theme.get("base") and (theme.get("dark") or theme.get("light")), f
+PY
+
+echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, terminal and OpenCode themes OK"

@@ -29,8 +29,9 @@ local function encode(value)
     return encoded
 end
 
-local function workbench(t)
+local function workbench(t, outlined)
     local dark = t.background == "dark"
+    local structural = outlined and OUTLINE or t.border
     local c = {
         focusBorder = OUTLINE,
         foreground = t.fg,
@@ -41,7 +42,7 @@ local function workbench(t)
         ["icon.foreground"] = t.muted,
         ["sash.hoverBorder"] = OUTLINE,
         ["window.activeBorder"] = OUTLINE,
-        ["window.inactiveBorder"] = t.border,
+        ["window.inactiveBorder"] = structural,
 
         ["textBlockQuote.background"] = t.bg_alt,
         ["textBlockQuote.border"] = t.accent,
@@ -55,23 +56,23 @@ local function workbench(t)
         ["titleBar.activeForeground"] = t.statusline_fg,
         ["titleBar.inactiveBackground"] = t.bg_alt,
         ["titleBar.inactiveForeground"] = t.muted,
-        ["titleBar.border"] = t.border,
+        ["titleBar.border"] = structural,
 
         ["activityBar.background"] = t.bg_alt,
         ["activityBar.foreground"] = t.fg,
         ["activityBar.inactiveForeground"] = t.muted,
-        ["activityBar.border"] = t.border,
+        ["activityBar.border"] = structural,
         ["activityBar.activeBorder"] = OUTLINE,
         ["activityBarBadge.background"] = t.pmenu_sel_bg,
         ["activityBarBadge.foreground"] = t.pmenu_sel_fg,
 
         ["sideBar.background"] = t.bg_alt,
         ["sideBar.foreground"] = t.fg,
-        ["sideBar.border"] = t.border,
+        ["sideBar.border"] = structural,
         ["sideBarTitle.foreground"] = t.heading,
         ["sideBarSectionHeader.background"] = t.bg_alt,
         ["sideBarSectionHeader.foreground"] = t.heading,
-        ["sideBarSectionHeader.border"] = t.border,
+        ["sideBarSectionHeader.border"] = structural,
 
         ["list.activeSelectionBackground"] = t.pmenu_sel_bg,
         ["list.activeSelectionForeground"] = t.pmenu_sel_fg,
@@ -91,7 +92,7 @@ local function workbench(t)
 
         ["statusBar.background"] = t.statusline_bg,
         ["statusBar.foreground"] = t.statusline_fg,
-        ["statusBar.border"] = t.border,
+        ["statusBar.border"] = structural,
         ["statusBar.debuggingBackground"] = t.error,
         ["statusBar.debuggingForeground"] = t.on_accent,
         ["statusBar.noFolderBackground"] = t.bg_alt,
@@ -106,28 +107,28 @@ local function workbench(t)
 
         ["tab.activeBackground"] = t.tabline_sel_bg,
         ["tab.activeForeground"] = t.heading,
-        ["tab.activeBorder"] = t.tabline_sel_bg,
+        ["tab.activeBorder"] = outlined and OUTLINE or t.tabline_sel_bg,
         ["tab.activeBorderTop"] = OUTLINE,
         ["tab.inactiveBackground"] = t.tabline_bg,
         ["tab.inactiveForeground"] = t.muted,
-        ["tab.border"] = t.border,
+        ["tab.border"] = structural,
         ["tab.unfocusedActiveBackground"] = t.tabline_sel_bg,
         ["tab.unfocusedActiveForeground"] = t.fg,
         ["tab.unfocusedInactiveForeground"] = t.muted,
         ["editorGroupHeader.tabsBackground"] = t.tabline_bg,
-        ["editorGroupHeader.tabsBorder"] = t.border,
+        ["editorGroupHeader.tabsBorder"] = structural,
         ["editorGroupHeader.noTabsBackground"] = t.bg,
-        ["editorGroup.border"] = t.border,
+        ["editorGroup.border"] = structural,
         ["editorGroup.dropBackground"] = t.visual_bg,
 
         ["panel.background"] = t.bg_alt,
-        ["panel.border"] = t.border,
+        ["panel.border"] = structural,
         ["panelTitle.activeBorder"] = OUTLINE,
         ["panelTitle.activeForeground"] = t.heading,
         ["panelTitle.inactiveForeground"] = t.muted,
         ["panelSectionHeader.background"] = t.bg_alt,
         ["panelSectionHeader.foreground"] = t.heading,
-        ["panelSection.border"] = t.border,
+        ["panelSection.border"] = structural,
 
         ["editor.background"] = t.bg,
         ["editor.foreground"] = t.fg,
@@ -158,7 +159,7 @@ local function workbench(t)
         ["editorGutter.addedBackground"] = t.ok,
         ["editorGutter.modifiedBackground"] = t.warn,
         ["editorGutter.deletedBackground"] = t.error,
-        ["editorOverviewRuler.border"] = t.border,
+        ["editorOverviewRuler.border"] = structural,
         ["editorOverviewRuler.errorForeground"] = t.error,
         ["editorOverviewRuler.warningForeground"] = t.warn,
         ["editorOverviewRuler.infoForeground"] = t.info,
@@ -179,16 +180,16 @@ local function workbench(t)
         ["editorLightBulbAutoFix.foreground"] = t.info,
         ["editorWidget.background"] = t.float_bg,
         ["editorWidget.foreground"] = t.fg,
-        ["editorWidget.border"] = t.border,
+        ["editorWidget.border"] = structural,
         ["editorSuggestWidget.background"] = t.float_bg,
         ["editorSuggestWidget.foreground"] = t.fg,
-        ["editorSuggestWidget.border"] = t.border,
+        ["editorSuggestWidget.border"] = structural,
         ["editorSuggestWidget.selectedBackground"] = t.pmenu_sel_bg,
         ["editorSuggestWidget.selectedForeground"] = t.pmenu_sel_fg,
         ["editorSuggestWidget.highlightForeground"] = t.warn,
         ["editorHoverWidget.background"] = t.float_bg,
         ["editorHoverWidget.foreground"] = t.fg,
-        ["editorHoverWidget.border"] = t.border,
+        ["editorHoverWidget.border"] = structural,
         ["editorStickyScroll.background"] = t.bg_alt,
         ["editorStickyScrollHover.background"] = t.bg_sel,
         ["editorInlayHint.foreground"] = t.muted,
@@ -204,7 +205,7 @@ local function workbench(t)
         ["terminal.inactiveSelectionBackground"] = t.bg_sel,
         ["terminal.findMatchBackground"] = t.incsearch_bg,
         ["terminal.findMatchHighlightBackground"] = t.search_bg,
-        ["terminal.border"] = t.border,
+        ["terminal.border"] = structural,
         ["terminal.ansiBlack"] = t.bg,
         ["terminal.ansiRed"] = t.error,
         ["terminal.ansiGreen"] = t.ok,
@@ -224,7 +225,7 @@ local function workbench(t)
 
         ["input.background"] = t.bg_alt,
         ["input.foreground"] = t.fg,
-        ["input.border"] = t.border,
+        ["input.border"] = structural,
         ["inputOption.activeBackground"] = t.bg_sel,
         ["inputOption.activeBorder"] = t.accent,
         ["inputOption.activeForeground"] = t.fg,
@@ -237,7 +238,10 @@ local function workbench(t)
 
         ["dropdown.background"] = t.float_bg,
         ["dropdown.foreground"] = t.fg,
-        ["dropdown.border"] = t.border,
+        ["dropdown.border"] = structural,
+        ["widget.border"] = structural,
+        ["menu.border"] = structural,
+        ["menu.separatorBackground"] = structural,
         ["button.background"] = t.pmenu_sel_bg,
         ["button.foreground"] = t.pmenu_sel_fg,
         ["button.hoverBackground"] = t.accent,
@@ -256,7 +260,7 @@ local function workbench(t)
 
         ["notifications.background"] = t.float_bg,
         ["notifications.foreground"] = t.fg,
-        ["notifications.border"] = t.border,
+        ["notifications.border"] = structural,
         ["notificationCenterHeader.background"] = t.bg_alt,
         ["notificationCenterHeader.foreground"] = t.heading,
         ["notificationsErrorIcon.foreground"] = t.error,
@@ -457,22 +461,29 @@ local function semantic(t)
     }
 end
 
+local variants = {
+    { suffix = "", label = "", outlined = false },
+    { suffix = "-outlined", label = " (Outlined)", outlined = true },
+}
+
 for _, name in ipairs(colors.names()) do
     local t = colors.get(name)
-    local theme = {
-        ["$schema"] = "vscode://schemas/color-theme",
-        name = labels[name] or name,
-        type = t.background,
-        semanticHighlighting = true,
-        colors = workbench(t),
-        tokenColors = token_colors(t),
-        semanticTokenColors = semantic(t),
-    }
+    for _, variant in ipairs(variants) do
+        local theme = {
+            ["$schema"] = "vscode://schemas/color-theme",
+            name = (labels[name] or name) .. variant.label,
+            type = t.background,
+            semanticHighlighting = true,
+            colors = workbench(t, variant.outlined),
+            tokenColors = token_colors(t),
+            semanticTokenColors = semantic(t),
+        }
 
-    local path = out_dir .. "/" .. name .. ".json"
-    local file = assert(io.open(path, "w"))
-    file:write(encode(theme))
-    file:write("\n")
-    file:close()
-    print("wrote " .. path)
+        local path = out_dir .. "/" .. name .. variant.suffix .. ".json"
+        local file = assert(io.open(path, "w"))
+        file:write(encode(theme))
+        file:write("\n")
+        file:close()
+        print("wrote " .. path)
+    end
 end

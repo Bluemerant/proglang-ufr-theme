@@ -1,0 +1,33 @@
+# Uni Very Dark — Alacritty
+
+[colors.primary]
+background = "#000000"
+foreground = "#D7D8EC"
+
+[colors.cursor]
+text = "#000000"
+cursor = "#D7D8EC"
+
+[colors.selection]
+text = "#ffffff"
+background = "#344A9A"
+
+[colors.normal]
+black = "#000000"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#ffe863"
+blue = "#344A9A"
+magenta = "#f5c2ed"
+cyan = "#40c4ff"
+white = "#D7D8EC"
+
+[colors.bright]
+black = "#5D6BAD"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#fff1a1"
+blue = "#AFB1D8"
+magenta = "#f5c2ed"
+cyan = "#40c4ff"
+white = "#ffffff"

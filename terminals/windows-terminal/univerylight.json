@@ -1,0 +1,24 @@
+{
+  "background": "#ffffff",
+  "black": "#ffffff",
+  "blue": "#344A9A",
+  "brightBlack": "#AFB1D8",
+  "brightBlue": "#344A9A",
+  "brightCyan": "#0969da",
+  "brightGreen": "#007a63",
+  "brightPurple": "#9d00ec",
+  "brightRed": "#b52731",
+  "brightWhite": "#000000",
+  "brightYellow": "#8f6b30",
+  "cursorColor": "#000000",
+  "cyan": "#0969da",
+  "foreground": "#000000",
+  "green": "#007a63",
+  "name": "Uni Very Light",
+  "purple": "#b52731",
+  "red": "#b52731",
+  "selectionBackground": "#D7D8EC",
+  "white": "#000000",
+  "yellow": "#8f6b30"
+}
+

@@ -1,0 +1,77 @@
+# Terminal colour schemes
+
+Generated from the same palette as the Neovim and VS Code themes, in four
+variants: **Uni Light**, **Uni Dark**, **Uni Very Light**, **Uni Very Dark**.
+
+Do not edit these files by hand — regenerate them from the repository root:
+
+```sh
+scripts/generate-terminals.sh
+```
+
+## Alacritty
+
+Copy `alacritty/<scheme>.toml`, or import it from your `alacritty.toml`:
+
+```toml
+[general]
+import = ["~/.config/alacritty/unidark.toml"]
+```
+
+## Kitty
+
+Copy `kitty/<scheme>.conf` into `~/.config/kitty/` and add this to `kitty.conf`:
+
+```conf
+include unidark.conf
+```
+
+## WezTerm
+
+Copy `wezterm/<scheme>.lua` and merge the returned table into your config:
+
+```lua
+local colors = dofile(wezterm.config_dir .. "/unidark.lua")
+config.colors = colors
+```
+
+## Ghostty
+
+Copy `ghostty/<scheme>.conf` to `~/.config/ghostty/themes/` and add:
+
+```conf
+config-file = ~/.config/ghostty/themes/unidark.conf
+```
+
+## iTerm2
+
+**Preferences → Profiles → Colors → Color Presets → Import**, then choose
+`iterm2/<scheme>.itermcolors`.
+
+## Windows Terminal
+
+Add the object from `windows-terminal/<scheme>.json` to the `schemes` array in
+`settings.json`, then select it in your profile.
+
+## Xresources
+
+```sh
+xrdb -merge xresources/unidark.Xresources
+```
+
+## Konsole
+
+Copy `konsole/<scheme>.colorscheme` to `~/.local/share/konsole/` and select it
+in the profile's colour scheme.
+
+## oh-my-zsh
+
+Copy `oh-my-zsh/proglang.zsh-theme` to
+`${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/` and set:
+
+```zsh
+ZSH_THEME="proglang"
+```
+
+The prompt uses ANSI colours, so it matches whichever Uni terminal scheme is
+active.

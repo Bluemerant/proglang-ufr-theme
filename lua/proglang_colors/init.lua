@@ -43,6 +43,9 @@ local p = {
     schwarz = "#000000",
 }
 
+-- Exposed for the terminal/editor generators.
+M.palette = p
+
 -- Dark variants ------------------------------------------------------------
 
 local function dark(overrides)

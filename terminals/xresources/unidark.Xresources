@@ -1,0 +1,24 @@
+! Uni Dark — Xresources
+*.background: #00004a
+*.foreground: #D7D8EC
+*.cursorColor: #D7D8EC
+*.cursorColor2: #00004a
+*.colorBD: #ffffff
+*.colorUL: #D7D8EC
+
+*.color0: #00004a
+*.color1: #ff5252
+*.color2: #00a082
+*.color3: #ffe863
+*.color4: #344A9A
+*.color5: #f5c2ed
+*.color6: #40c4ff
+*.color7: #D7D8EC
+*.color8: #5D6BAD
+*.color9: #ff5252
+*.color10: #00a082
+*.color11: #fff1a1
+*.color12: #AFB1D8
+*.color13: #f5c2ed
+*.color14: #40c4ff
+*.color15: #ffffff
