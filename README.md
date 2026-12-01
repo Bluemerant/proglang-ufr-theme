@@ -167,8 +167,8 @@ dashboard = {
             background = vim.o.background,
             name = vim.g.colors_name or "default",
             mode_text = light and "light" or "dark",
-            dark = "unidark",
-            light = "solarized",
+            dark = "univerydark",
+            light = "unilight",
         }
     end,
     colors = function()
