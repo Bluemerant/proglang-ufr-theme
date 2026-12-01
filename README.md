@@ -315,6 +315,21 @@ scripts/generate-terminals.sh
 `~/.config/opencode/themes/` and select one with `/theme` (or the `theme` entry
 in your config). See `opencode/README.md`.
 
+## Chrome
+
+`chrome/` contains eight Chrome themes: Uni Light, Uni Dark, Uni Very Light and
+Uni Very Dark, plus an **Outlined** variant of each with Uni-green active tab
+text, tab separators, toolbar icons and New Tab links/headers.
+
+Load unpacked from `chrome://extensions` (Developer mode → Load unpacked), or
+build Web Store ZIPs:
+
+```sh
+scripts/package-chrome.sh
+```
+
+Chrome custom themes are static; light and dark are separate themes.
+
 ## Nix
 
 Build the Neovim plugin and VS Code extension from the checkout:

@@ -70,6 +70,15 @@ for f in glob.glob("terminals/iterm2/*.itermcolors"):
     plistlib.load(open(f, "rb"))
 PY
 
+# Chrome themes
+for dir in chrome/*/; do
+    dir=${dir%/}
+    jq -e '.manifest_version == 3 and .name and .version and .theme.colors.frame and .theme.colors.toolbar and .theme.colors.tab_text and .theme.colors.ntp_background' "$dir/manifest.json" >/dev/null
+    for size in 16 32 48 128; do
+        test -f "$dir/icons/$size.png" || { echo "missing $dir/icons/$size.png"; exit 1; }
+    done
+done
+
 # OpenCode themes
 python3 - <<'PY'
 import glob, json

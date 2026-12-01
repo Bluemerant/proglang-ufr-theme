@@ -1,0 +1,120 @@
+{
+  "description": "Uni Freiburg dark theme for Chrome.",
+  "icons": {
+    "128": "icons/128.png",
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png"
+  },
+  "manifest_version": 3,
+  "name": "Uni Very Dark",
+  "theme": {
+    "colors": {
+      "bookmark_text": [
+        215,
+        216,
+        236
+      ],
+      "button_background": [
+        16,
+        20,
+        46
+      ],
+      "frame": [
+        11,
+        11,
+        20
+      ],
+      "frame_inactive": [
+        0,
+        0,
+        0
+      ],
+      "frame_incognito": [
+        11,
+        11,
+        20
+      ],
+      "frame_incognito_inactive": [
+        0,
+        0,
+        0
+      ],
+      "ntp_background": [
+        0,
+        0,
+        0
+      ],
+      "ntp_header": [
+        255,
+        255,
+        255
+      ],
+      "ntp_link": [
+        255,
+        255,
+        255
+      ],
+      "ntp_section_link": [
+        255,
+        255,
+        255
+      ],
+      "ntp_section_text": [
+        215,
+        216,
+        236
+      ],
+      "ntp_text": [
+        215,
+        216,
+        236
+      ],
+      "omnibox_background": [
+        11,
+        11,
+        20
+      ],
+      "omnibox_text": [
+        215,
+        216,
+        236
+      ],
+      "tab_background_separator": [
+        20,
+        28,
+        102
+      ],
+      "tab_background_text": [
+        134,
+        141,
+        194
+      ],
+      "tab_text": [
+        215,
+        216,
+        236
+      ],
+      "toolbar": [
+        0,
+        0,
+        0
+      ],
+      "toolbar_button_icon": [
+        215,
+        216,
+        236
+      ],
+      "toolbar_text": [
+        215,
+        216,
+        236
+      ]
+    },
+    "properties": {
+      "ntp_logo_alternate": 1
+    }
+  },
+  "version": "1.0.0"
+}
+
