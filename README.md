@@ -45,16 +45,16 @@ Colourscheme only (no aggregator needed):
 then `:colorscheme unidark`.
 
 For local development, clone the repo wherever you keep plugin checkouts and
-enable lazy.nvim's dev mode. The example uses lazy's default `~/projects`; any
+enable lazy.nvim's dev mode. The example uses `~/dev/nvim`; any
 directory works.
 
 ```sh
-git clone https://github.com/Bluemerant/proglang-ufr-theme.git ~/projects/proglang-ufr-theme
+git clone https://github.com/Bluemerant/proglang-ufr-theme.git ~/dev/nvim/proglang-ufr-theme
 ```
 
 ```lua
 require("lazy").setup(spec, {
-    dev = { path = "~/projects" }, -- or your own checkout directory
+    dev = { path = "~/dev/nvim" }, -- or your own checkout directory
 })
 ```
 
