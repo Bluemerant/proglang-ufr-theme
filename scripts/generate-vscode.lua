@@ -19,6 +19,26 @@ local labels = {
 local OUTLINE = "#00a082"
 
 -- Extra navigation/UI borders that only the Outlined variants turn green.
+-- Chat/agent surfaces keep the neutral border in the Outlined themes.
+local CHAT_NEUTRAL_KEYS = {
+    "agentFeedbackEditorWidget.border",
+    "agentFeedbackInputWidget.border",
+    "agentSessionSelectedBadge.border",
+    "agentSessionSelectedUnfocusedBadge.border",
+    "agentsBottomPanel.border",
+    "agentsCard.border",
+    "agentsChatInput.border",
+    "agentsChatInput.focusBorder",
+    "agentsNewSessionButton.border",
+    "agentsPanel.border",
+    "chat.requestBorder",
+    "chat.requestCodeBorder",
+    "chatManagement.sashBorder",
+    "inlineChat.border",
+    "inlineChatInput.border",
+    "inlineChatInput.focusBorder",
+}
+
 local OUTLINED_KEYS = {
     "activityBar.activeBorder",
     "activityBar.activeFocusBorder",
@@ -512,6 +532,9 @@ local function workbench(t, outlined)
     if outlined then
         for _, key in ipairs(OUTLINED_KEYS) do
             c[key] = OUTLINE
+        end
+        for _, key in ipairs(CHAT_NEUTRAL_KEYS) do
+            c[key] = t.border
         end
     end
 

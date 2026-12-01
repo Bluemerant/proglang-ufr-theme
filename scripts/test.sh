@@ -38,6 +38,10 @@ if command -v jq >/dev/null 2>&1; then
         jq -e '.type and .colors and .tokenColors' "$theme" >/dev/null
     done
     jq -e '.contributes.themes | length == 8' vscode/package.json >/dev/null
+    jq -e '.main == "./extension.js" and (.contributes.colors | length == 2)' vscode/package.json >/dev/null
+fi
+if command -v node >/dev/null 2>&1; then
+    node --check vscode/extension.js
 fi
 
 # Terminal themes

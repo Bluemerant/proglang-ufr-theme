@@ -70,6 +70,32 @@
                 "uiTheme": "vs",
                 "path": "./themes/univerylight-outlined.json"
             }
+        ],
+        "colors": [
+            {
+                "id": "proglang.outlined.file",
+                "description": "Outlined dark themes: file label colour",
+                "defaults": {
+                    "dark": "#f5c2ed",
+                    "light": "#b52731",
+                    "highContrast": "#f5c2ed",
+                    "highContrastLight": "#b52731"
+                }
+            },
+            {
+                "id": "proglang.outlined.directory",
+                "description": "Outlined dark themes: directory label colour",
+                "defaults": {
+                    "dark": "#ffe863",
+                    "light": "#8f6b30",
+                    "highContrast": "#ffe863",
+                    "highContrastLight": "#8f6b30"
+                }
+            }
         ]
-    }
+    },
+    "main": "./extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ]
 }
