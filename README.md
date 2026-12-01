@@ -128,9 +128,37 @@ Features:
 - Sizing adapts to the window; restores window options when you leave
 - Picker auto-detects Snacks → Telescope → `vim.ui`
 
-Requirements: Neovim 0.10+. Optional: `3rd/image.nvim` plus a Kitty-graphics
-terminal for the image; `curl` and `rsvg-convert` (or ImageMagick) for URL
-logos.
+### Requirements
+
+- Neovim 0.10+
+- Optional, for the image logo:
+  - [`3rd/image.nvim`](https://github.com/3rd/image.nvim)
+  - a Kitty-graphics terminal (Ghostty, Kitty, WezTerm)
+  - ImageMagick (image.nvim's `magick_cli` processor)
+  - `curl` and `rsvg-convert` (or ImageMagick) to rasterise the SVG URLs
+- Without these the dashboard still works and shows the `progλang` text wordmark.
+
+```lua
+{
+    "3rd/image.nvim",
+    build = false,
+    opts = { backend = "kitty", processor = "magick_cli" },
+}
+```
+
+| OS | Install |
+|---|---|
+| macOS | `brew install librsvg imagemagick` |
+| Debian/Ubuntu | `sudo apt install librsvg2-bin imagemagick` |
+| Fedora | `sudo dnf install librsvg2-tools ImageMagick` |
+| Arch | `sudo pacman -S librsvg imagemagick` |
+| Windows | `winget install ImageMagick.ImageMagick` (librsvg via MSYS2 for `rsvg-convert`) |
+
+`curl` ships with macOS, most Linux distributions, and Windows 10+.
+
+Run `:checkhealth proglang_dashboard` (or `:checkhealth proglang`) to see what
+is missing. `:DashboardClearCache` removes the downloaded/rasterised logos so
+the next render fetches them again.
 
 ### Dashboard options
 
@@ -177,7 +205,7 @@ dashboard = {
 }
 ```
 
-Commands: `:Dashboard`. Default keys: `r` recent, `f` files, `g` grep,
+Commands: `:Dashboard`, `:DashboardClearCache`. Default keys: `r` recent, `f` files, `g` grep,
 `c` config, `n` new buffer, `s` session, `l`/`x` lazy, `q` quit.
 
 ---

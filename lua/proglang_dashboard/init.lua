@@ -117,6 +117,21 @@ local function rasterize(svg, png)
     })
 end
 
+function M.cache_dir()
+    return cache_dir()
+end
+
+---Delete the downloaded/rasterised logo files. The next render refetches them.
+---@return integer number of files removed
+function M.clear_cache()
+    local dir = cache_dir()
+    local files = vim.fn.globpath(dir, "*", false, true)
+    for _, file in ipairs(files) do
+        vim.fn.delete(file)
+    end
+    return #files
+end
+
 local function resolve_local(src)
     src = vim.fn.expand(src)
     local candidates = { src }
@@ -770,6 +785,11 @@ function M.setup(opts)
     vim.api.nvim_create_user_command("Dashboard", function()
         M.open()
     end, { desc = "Open the dashboard" })
+
+    vim.api.nvim_create_user_command("DashboardClearCache", function()
+        local count = M.clear_cache()
+        vim.notify(("proglang-dashboard: cleared %d cached file(s)"):format(count), vim.log.levels.INFO)
+    end, { desc = "Clear the dashboard logo cache" })
 
     if not M.config.auto_open then
         return
