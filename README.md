@@ -166,7 +166,7 @@ dashboard = {
         return {
             background = vim.o.background,
             name = vim.g.colors_name or "default",
-            mode_text = light and "macOS light" or "macOS dark",
+            mode_text = light and "light" or "dark",
             dark = "unidark",
             light = "solarized",
         }
