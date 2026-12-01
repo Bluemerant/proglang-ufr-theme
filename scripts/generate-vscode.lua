@@ -15,6 +15,9 @@ local labels = {
     univerydark = "Uni Very Dark",
 }
 
+-- Uni green: focus and active outlines across all themes.
+local OUTLINE = "#00a082"
+
 local function encode(value)
     local encoded = vim.json.encode(value)
     if vim.fn.executable("jq") == 1 then
@@ -29,15 +32,15 @@ end
 local function workbench(t)
     local dark = t.background == "dark"
     local c = {
-        focusBorder = t.border,
+        focusBorder = OUTLINE,
         foreground = t.fg,
         ["widget.shadow"] = dark and "#00000055" or "#00000022",
         ["selection.background"] = t.visual_bg,
         descriptionForeground = t.muted,
         errorForeground = t.error,
         ["icon.foreground"] = t.muted,
-        ["sash.hoverBorder"] = t.accent,
-        ["window.activeBorder"] = t.border,
+        ["sash.hoverBorder"] = OUTLINE,
+        ["window.activeBorder"] = OUTLINE,
         ["window.inactiveBorder"] = t.border,
 
         ["textBlockQuote.background"] = t.bg_alt,
@@ -58,7 +61,7 @@ local function workbench(t)
         ["activityBar.foreground"] = t.fg,
         ["activityBar.inactiveForeground"] = t.muted,
         ["activityBar.border"] = t.border,
-        ["activityBar.activeBorder"] = t.accent,
+        ["activityBar.activeBorder"] = OUTLINE,
         ["activityBarBadge.background"] = t.pmenu_sel_bg,
         ["activityBarBadge.foreground"] = t.pmenu_sel_fg,
 
@@ -104,7 +107,7 @@ local function workbench(t)
         ["tab.activeBackground"] = t.tabline_sel_bg,
         ["tab.activeForeground"] = t.heading,
         ["tab.activeBorder"] = t.tabline_sel_bg,
-        ["tab.activeBorderTop"] = t.accent,
+        ["tab.activeBorderTop"] = OUTLINE,
         ["tab.inactiveBackground"] = t.tabline_bg,
         ["tab.inactiveForeground"] = t.muted,
         ["tab.border"] = t.border,
@@ -119,7 +122,7 @@ local function workbench(t)
 
         ["panel.background"] = t.bg_alt,
         ["panel.border"] = t.border,
-        ["panelTitle.activeBorder"] = t.accent,
+        ["panelTitle.activeBorder"] = OUTLINE,
         ["panelTitle.activeForeground"] = t.heading,
         ["panelTitle.inactiveForeground"] = t.muted,
         ["panelSectionHeader.background"] = t.bg_alt,
@@ -149,7 +152,7 @@ local function workbench(t)
         ["editorIndentGuide.activeBackground1"] = t.accent,
         ["editorRuler.foreground"] = t.bg_sel,
         ["editorBracketMatch.background"] = t.bg_sel,
-        ["editorBracketMatch.border"] = t.accent,
+        ["editorBracketMatch.border"] = OUTLINE,
         ["editorBracketHighlight.unexpectedBracket.foreground"] = t.error,
         ["editorGutter.background"] = t.bg,
         ["editorGutter.addedBackground"] = t.ok,
@@ -260,7 +263,7 @@ local function workbench(t)
         ["notificationsWarningIcon.foreground"] = t.warn,
         ["notificationsInfoIcon.foreground"] = t.info,
 
-        ["peekView.border"] = t.accent,
+        ["peekView.border"] = OUTLINE,
         ["peekViewEditor.background"] = t.bg_alt,
         ["peekViewEditor.matchHighlightBackground"] = t.search_bg,
         ["peekViewResult.background"] = t.bg_alt,
