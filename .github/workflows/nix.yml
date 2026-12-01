@@ -1,0 +1,95 @@
+name: Nix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/nix.yml'
+      - 'flake.nix'
+      - 'flake.lock'
+      - 'nix/**'
+      - 'LICENSE'
+      - 'colors/**'
+      - 'doc/**'
+      - 'img/**'
+      - 'lua/**'
+      - 'vscode/**'
+      - 'terminals/ghostty/**'
+      - 'terminals/kitty/**'
+      - 'terminals/oh-my-zsh/proglang.zsh-theme'
+      - 'opencode/themes/**'
+  pull_request:
+    paths:
+      - '.github/workflows/nix.yml'
+      - 'flake.nix'
+      - 'flake.lock'
+      - 'nix/**'
+      - 'LICENSE'
+      - 'colors/**'
+      - 'doc/**'
+      - 'img/**'
+      - 'lua/**'
+      - 'vscode/**'
+      - 'terminals/ghostty/**'
+      - 'terminals/kitty/**'
+      - 'terminals/oh-my-zsh/proglang.zsh-theme'
+      - 'opencode/themes/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Check flake outputs
+        run: nix flake check --all-systems path:.
+
+      - name: Build exposed packages for Linux
+        shell: bash
+        run: |
+          system=$(nix eval --impure --raw --expr builtins.currentSystem)
+          packages=$(nix eval --raw "path:.#packages.$system" \
+            --apply 'pkgs: builtins.concatStringsSep "\n" (builtins.attrNames pkgs)')
+          mapfile -t targets <<< "$packages"
+          nix build --no-link "${targets[@]/#/path:.#}"
+
+      - name: Evaluate Home Manager modules
+        run: |
+          nix eval --impure --json --expr '
+            let
+              theme = builtins.getFlake ("path:" + toString ./.);
+              pkgs = theme.inputs.nixpkgs.legacyPackages.${builtins.currentSystem};
+              hm = import (builtins.fetchTarball
+                "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz" + "/lib")
+                { inherit (pkgs) lib; };
+              modules = theme.homeManagerModules or {};
+              integrations = builtins.attrNames (removeAttrs modules [ "default" ]);
+              evaluate = name: module: let
+                enabled = if name == "default" then integrations else [ name ];
+              in (hm.homeManagerConfiguration {
+                inherit pkgs;
+                modules = [
+                  module
+                  {
+                    home = {
+                      username = "ci";
+                      homeDirectory = "/home/ci";
+                      stateVersion = "26.05";
+                    };
+                    proglang-ufr-theme = pkgs.lib.genAttrs enabled
+                      (_: { enable = true; });
+                    programs = pkgs.lib.genAttrs
+                      (builtins.filter (app: app != "opencode") enabled)
+                      (_: { enable = true; });
+                  }
+                ];
+              }).activationPackage.drvPath;
+            in
+            builtins.mapAttrs evaluate modules
+          '
