@@ -1,0 +1,55 @@
+{
+    "name": "proglang-ufr-theme",
+    "displayName": "ProgLang UFR Theme",
+    "description": "Uni Freiburg colourschemes for VS Code: Uni Dark, Uni Light, Uni Very Dark and Uni Very Light.",
+    "version": "0.1.0",
+    "publisher": "Bluemerant",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.70.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "keywords": [
+        "theme",
+        "dark",
+        "light",
+        "university",
+        "freiburg",
+        "proglang"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Bluemerant/proglang-ufr-theme.git",
+        "directory": "vscode"
+    },
+    "galleryBanner": {
+        "color": "#00004a",
+        "theme": "dark"
+    },
+    "contributes": {
+        "themes": [
+            {
+                "label": "Uni Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/unidark.json"
+            },
+            {
+                "label": "Uni Light",
+                "uiTheme": "vs",
+                "path": "./themes/unilight.json"
+            },
+            {
+                "label": "Uni Very Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/univerydark.json"
+            },
+            {
+                "label": "Uni Very Light",
+                "uiTheme": "vs",
+                "path": "./themes/univerylight.json"
+            }
+        ]
+    }
+}

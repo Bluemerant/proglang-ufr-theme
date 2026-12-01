@@ -32,4 +32,12 @@ nvim --headless --clean \
     -c "lua assert(vim.bo.filetype == 'dashboard', 'dashboard did not open')" \
     -c q
 
-echo "proglang-ufr-theme: colourschemes, theme switcher and dashboard OK"
+# VS Code themes
+if command -v jq >/dev/null 2>&1; then
+    for theme in vscode/themes/*.json; do
+        jq -e '.type and .colors and .tokenColors' "$theme" >/dev/null
+    done
+    jq -e '.contributes.themes | length == 4' vscode/package.json >/dev/null
+fi
+
+echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard and VS Code themes OK"

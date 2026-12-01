@@ -25,5 +25,10 @@ jobs:
           version: latest
           args: --check lua colors
 
+      - name: VS Code themes in sync
+        run: |
+          ./scripts/generate-vscode.sh
+          git diff --exit-code -- vscode/themes
+
       - name: Smoke test
         run: sh scripts/test.sh

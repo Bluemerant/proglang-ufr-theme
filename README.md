@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
-Uni Freiburg colourschemes for Neovim, plus an optional full-screen dashboard
-with a progλang logo.
+Uni Freiburg colourschemes for Neovim and VS Code, plus an optional full-screen
+dashboard with a progλang logo.
 
 The repo ships three independent modules:
 
@@ -278,6 +278,23 @@ Commands: `:Dashboard`, `:DashboardClearCache`. Default keys: `r` recent, `f` fi
         require("proglang").setup(opts)
     end,
 }
+```
+
+## VS Code
+
+`vscode/` is a VS Code extension with the same four themes: **Uni Dark**,
+**Uni Light**, **Uni Very Dark** and **Uni Very Light**.
+
+```sh
+cd vscode
+npx @vscode/vsce package
+code --install-extension proglang-ufr-theme-0.1.0.vsix
+```
+
+The theme JSON is generated from the Neovim palette, so both stay in sync:
+
+```sh
+scripts/generate-vscode.sh
 ```
 
 ## Development
