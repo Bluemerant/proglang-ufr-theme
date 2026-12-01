@@ -1,0 +1,36 @@
+*proglang_dashboard*  Full-screen dashboard with an optional image logo
+
+==============================================================================
+SETUP                                            *proglang_dashboard.setup()*
+
+require("proglang_dashboard").setup({ opts })
+
+Options (defaults shown): >
+    subtitle         = ""
+    auto_open        = true
+    logo             = { light = "https://…light.svg", dark = "https://…dark.svg" }
+    logo_aspect      = 944 / 483
+    logo_max_width   = 52
+    footer           = nil
+    theme            = nil
+    colors           = nil
+    hint             = nil
+    picker           = "auto"
+    menu             = nil
+    extra_menu       = nil
+<
+See README.md for the full description of each option.
+
+==============================================================================
+COMMANDS                                         *proglang_dashboard-commands*
+
+:Dashboard          Open the dashboard.
+
+==============================================================================
+NOTES                                               *proglang_dashboard-notes*
+
+The image logo needs image.nvim and a Kitty-graphics terminal; otherwise a
+text wordmark is used. Remote logos are downloaded to stdpath("cache") and
+rasterised at the display resolution (rsvg-convert preferred, ImageMagick fallback).
+
+vim:tw=78:ts=8:noet:ft=help:norl:
