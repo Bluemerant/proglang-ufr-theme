@@ -5,14 +5,16 @@
 Uni Freiburg colourschemes for Neovim, plus an optional full-screen dashboard
 with a progλang logo.
 
-The repo ships two independent modules:
+The repo ships three independent modules:
 
 - **`proglang_colors`** — four colourschemes: `unidark`, `unilight`,
   `univerydark`, `univerylight`
+- **`proglang_theme`** — light/dark switcher, OS appearance following, and a
+  picker
 - **`proglang_dashboard`** — a dashboard buffer with an optional image logo
 
-Either works without the other. A colourscheme-only setup never initialises the
-dashboard.
+Each works without the others. A colourscheme-only setup never initialises the
+theme switcher or the dashboard.
 
 > **Unofficial.** Not affiliated with or endorsed by the University of Freiburg.
 > The palette follows the university's corporate design colours and the ProgLang
@@ -104,6 +106,36 @@ is already active.
 
 ---
 
+## Theme switcher
+
+```lua
+require("proglang_theme").setup({
+    mode = "auto",          -- auto | dark | light
+    dark = "univerydark",
+    light = "unilight",
+    interval = nil,         -- default: 1s on macOS, 5s elsewhere
+    settings_path = nil,    -- default: stdpath("state")/proglang_theme.json
+    notify = true,
+})
+```
+
+Commands:
+
+- `:ThemeToggle` — flip light/dark.
+- `:ThemePick` — pick a proglang scheme, a theme for either slot, or the mode.
+- `:ThemeMode` — pick `auto`, `dark` or `light`.
+- `:ThemeStatus` — report the current theme.
+
+In `auto` mode it follows the OS appearance: macOS via CoreFoundation (with a
+`defaults` fallback), GNOME via `gsettings`, KDE via `kreadconfig5/6`, and
+Windows via the registry. Settings are persisted as JSON. The picker uses
+Telescope with live preview when available, otherwise `vim.ui.select`.
+
+Run `:checkhealth proglang_theme` to see the active settings and detected
+appearance.
+
+---
+
 ## Dashboard
 
 ```lua
@@ -192,17 +224,18 @@ Theme and colour providers:
 ```lua
 dashboard = {
     theme = function()
-        local light = vim.o.background == "light"
+        local current = require("proglang_theme").current()
         return {
-            background = vim.o.background,
-            name = vim.g.colors_name or "default",
-            mode_text = light and "light" or "dark",
-            dark = "univerydark",
-            light = "unilight",
+            background = current.background,
+            name = current.name,
+            mode_text = current.mode_text,
+            dark = current.dark,
+            light = current.light,
         }
     end,
     colors = function()
-        return require("proglang_colors").get(vim.g.colors_name or "")
+        local ok, colors = pcall(require, "proglang_colors")
+        return ok and colors.get(vim.g.colors_name or "") or nil
     end,
 }
 ```
@@ -222,12 +255,17 @@ Commands: `:Dashboard`, `:DashboardClearCache`. Default keys: `r` recent, `f` fi
     main = "proglang",
     opts = {
         colors = { transparent = false },
+        theme = { mode = "dark" },
         dashboard = {
             subtitle = "Programming Languages Group · University of Freiburg",
             theme = function()
+                local current = require("proglang_theme").current()
                 return {
-                    background = vim.o.background,
-                    name = vim.g.colors_name or "default",
+                    background = current.background,
+                    name = current.name,
+                    mode_text = current.mode_text,
+                    dark = current.dark,
+                    light = current.light,
                 }
             end,
             colors = function()

@@ -1,13 +1,15 @@
-*proglang-ufr-theme* *proglang.nvim*  Uni Freiburg colourschemes and an optional dashboard
+*proglang-ufr-theme* *proglang.nvim*  Uni Freiburg colourschemes, theme switcher and dashboard
 
-This repository ships two independent modules:
+This repository ships three independent modules:
 
     proglang_colors      four colourschemes: unidark, unilight,
                          univerydark, univerylight
+    proglang_theme       light/dark switcher, OS appearance following,
+                         and a picker
     proglang_dashboard   a full-screen dashboard with an optional image logo
 
-Either can be used without the other. See |proglang_colors-usage| and
-|proglang_dashboard| for their documentation.
+Each can be used without the others. See |proglang_colors-usage|,
+|proglang_theme| and |proglang_dashboard| for their documentation.
 
 ==============================================================================
 SETUP                                                     *proglang.setup()*
@@ -15,16 +17,19 @@ SETUP                                                     *proglang.setup()*
 require("proglang").setup({ opts }) >
     opts = {
         colors    = { ... },   -- passed to require("proglang_colors").setup()
+        theme     = { ... },   -- passed to require("proglang_theme").setup()
         dashboard = { ... },   -- passed to require("proglang_dashboard").setup()
     }
 <
-Both keys are optional. Omitting `dashboard` leaves the dashboard disabled;
-omitting `colors` keeps the colourscheme defaults.
+All keys are optional. Omitting `theme` leaves the switcher disabled; omitting
+`dashboard` leaves the dashboard disabled; omitting `colors` keeps the
+colourscheme defaults.
 
 ==============================================================================
 LINKS                                                   *proglang-links*
 
 |proglang-colors.nvim|      colourschemes (setup, usage, API)
+|proglang_theme|            theme switcher and picker
 |proglang_dashboard|        dashboard (options, providers, commands)
 
 vim:tw=78:ts=8:noet:ft=help:norl:

@@ -1,0 +1,56 @@
+*proglang_theme*  Light/dark theme switcher and picker
+
+Follows the OS appearance (macOS, GNOME, KDE, Windows), persists the chosen
+settings, and provides Telescope pickers with a `vim.ui.select` fallback.
+
+==============================================================================
+SETUP                                                *proglang_theme.setup()*
+
+require("proglang_theme").setup({ opts })
+
+Options (defaults shown): >
+    mode          = "auto"       -- "auto" | "dark" | "light"
+    dark          = "univerydark"
+    light         = "unilight"
+    settings_path = nil          -- default: stdpath("state")/proglang_theme.json
+    interval      = nil          -- default: 1s macOS, 5s elsewhere
+    notify        = true
+    labels        = { ... }      -- display names for the picker
+<
+Settings are loaded from `settings_path` (saved values win over `opts`) and
+persisted as JSON.
+
+==============================================================================
+COMMANDS                                         *proglang_theme-commands*
+
+:ThemeToggle        Flip between the light and dark slot.
+:ThemePick          Pick a proglang scheme, a theme for either slot, or the mode.
+:ThemeMode          Pick "auto", "dark" or "light".
+:ThemeStatus        Report the current theme.
+
+==============================================================================
+API                                                   *proglang_theme-api*
+
+require("proglang_theme").setup(opts)
+require("proglang_theme").apply([background])   Apply the slot for a background.
+require("proglang_theme").toggle()              Toggle light/dark.
+require("proglang_theme").set_slot(slot, name)  Set the dark/light slot theme.
+require("proglang_theme").set_mode(mode)        Set auto/dark/light.
+require("proglang_theme").save()                Persist the settings.
+require("proglang_theme").detect()              Detect the OS background.
+require("proglang_theme").current()             Current theme/background/mode.
+require("proglang_theme").open()                Open the picker.
+require("proglang_theme").open_mode()           Open the mode picker.
+require("proglang_theme").open_theme(slot)      Pick a theme for a slot.
+
+==============================================================================
+NOTES                                                 *proglang_theme-notes*
+
+In `auto` mode the OS appearance is checked on FocusGained/VimResume and by a
+timer. Detection uses CoreFoundation/`defaults` on macOS, `gsettings` on GNOME,
+`kreadconfig5`/`kreadconfig6` on KDE, and the registry on Windows.
+
+Run |:checkhealth| proglang_theme to see the active settings and the detected
+appearance.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

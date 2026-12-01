@@ -11,6 +11,9 @@ local M = {}
 function M.setup(opts)
     opts = opts or {}
     require("proglang_colors").setup(opts.colors or {})
+    if opts.theme then
+        require("proglang_theme").setup(opts.theme)
+    end
     if opts.dashboard then
         require("proglang_dashboard").setup(opts.dashboard)
     end

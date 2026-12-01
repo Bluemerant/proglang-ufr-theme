@@ -10,6 +10,7 @@ function M.check()
         vim.health.error("proglang_colors failed to load")
     end
 
+    require("proglang_theme.health").check()
     require("proglang_dashboard.health").check()
 end
 
