@@ -18,6 +18,59 @@ local labels = {
 -- Uni green: focus and active outlines across all themes.
 local OUTLINE = "#00a082"
 
+-- Extra navigation/UI borders that only the Outlined variants turn green.
+local OUTLINED_KEYS = {
+    "activityBar.activeFocusBorder",
+    "activityBar.dropBorder",
+    "activityBarTop.activeBorder",
+    "activityBarTop.dropBorder",
+    "modernActivityBar.border",
+    "commandCenter.border",
+    "commandCenter.activeBorder",
+    "commandCenter.inactiveBorder",
+    "editor.border",
+    "editorGroup.dropIntoPromptBorder",
+    "editorGroup.focusedEmptyBorder",
+    "editorGroupHeader.border",
+    "panel.dropBorder",
+    "panelTitle.border",
+    "modernPanel.border",
+    "menu.selectionBorder",
+    "menubar.selectionBorder",
+    "notificationCenter.border",
+    "pickerGroup.border",
+    "statusBar.debuggingBorder",
+    "statusBar.focusBorder",
+    "statusBar.noFolderBorder",
+    "statusBarItem.focusBorder",
+    "tab.activeModifiedBorder",
+    "tab.dragAndDropBorder",
+    "tab.hoverBorder",
+    "tab.inactiveModifiedBorder",
+    "tab.lastPinnedBorder",
+    "tab.selectedBorderTop",
+    "tab.unfocusedActiveBorder",
+    "tab.unfocusedActiveBorderTop",
+    "tab.unfocusedActiveModifiedBorder",
+    "tab.unfocusedHoverBorder",
+    "tab.unfocusedInactiveModifiedBorder",
+    "terminal.tab.activeBorder",
+    "terminal.findMatchBorder",
+    "terminal.findMatchHighlightBorder",
+    "button.border",
+    "button.secondaryBorder",
+    "checkbox.border",
+    "checkbox.selectBorder",
+    "keybindingLabel.border",
+    "keybindingLabel.bottomBorder",
+    "list.focusOutline",
+    "list.inactiveFocusOutline",
+    "list.focusAndSelectionOutline",
+    "list.filterMatchBorder",
+    "editorWidget.resizeBorder",
+    "editorStickyScroll.border",
+}
+
 local function encode(value)
     local encoded = vim.json.encode(value)
     if vim.fn.executable("jq") == 1 then
@@ -310,6 +363,12 @@ local function workbench(t, outlined)
     local brackets = { t.keyword, t.string, t.type, t.func, t.constant, t.operator }
     for i, color in ipairs(brackets) do
         c["editorBracketHighlight.foreground" .. i] = color
+    end
+
+    if outlined then
+        for _, key in ipairs(OUTLINED_KEYS) do
+            c[key] = OUTLINE
+        end
     end
 
     return c
