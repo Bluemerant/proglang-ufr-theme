@@ -315,6 +315,61 @@ scripts/generate-terminals.sh
 `~/.config/opencode/themes/` and select one with `/theme` (or the `theme` entry
 in your config). See `opencode/README.md`.
 
+## Nix
+
+Build the Neovim plugin and VS Code extension from the checkout:
+
+```sh
+nix build path:.#neovim path:.#vscode
+nix flake check --all-systems --no-build path:.
+```
+
+Add the theme as an input to your own flake:
+
+```nix
+inputs.proglang-theme = {
+  url = "github:Bluemerant/proglang-ufr-theme";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+Use `proglang-theme.packages.${pkgs.stdenv.hostPlatform.system}.neovim` in
+`programs.neovim.plugins` or the corresponding `vscode` package in your VS Code
+profile's extension list. With `proglang-theme.overlays.default` in
+`nixpkgs.overlays`, the same packages are available as
+`pkgs.proglang-ufr-theme.neovim` and `pkgs.proglang-ufr-theme.vscode`.
+The `themePaths` output exposes the existing files by app and variant, for
+example `proglang-theme.themePaths.kitty.unilight` or
+`proglang-theme.themePaths.zsh` for the prompt.
+
+If you use Home Manager, pass the input to your home configuration and import
+`homeManagerModules.default` or any individual module (`ghostty`, `kitty`,
+`zsh`, `opencode`, `neovim`). Each integration is off by default:
+
+```nix
+{
+  imports = [ proglang-theme.homeManagerModules.default ];
+
+  proglang-ufr-theme = {
+    ghostty = { enable = true; variant = "univerydark"; };
+    kitty.enable = true;
+    zsh.enable = true;
+    opencode.enable = true;
+    neovim = { enable = true; variant = "unilight"; };
+  };
+}
+```
+
+Ghostty and Kitty link all four themes into your XDG config directory.
+Their Home Manager program modules select `unidark` by default. Set
+`variant = null` to choose in your own config, for example `theme = unidark`
+in Ghostty or `include proglang/unidark.conf` in Kitty. Zsh sources the
+existing prompt through `programs.zsh.initContent` when you manage Zsh with
+Home Manager. OpenCode exposes all themes in `/theme` by default, with an
+optional `variants` list to limit the choices. Neovim adds the plugin to
+`programs.neovim.plugins` and activates a colourscheme only if you set
+`variant`. Manage the applications themselves as usual.
+
 ## Development
 
 ```sh
