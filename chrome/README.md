@@ -8,9 +8,22 @@ terminal themes:
 - **Uni Very Light** / **Uni Very Light (Outlined)**
 - **Uni Very Dark** / **Uni Very Dark (Outlined)**
 
-The **Outlined** variants use Uni green for the tab separator, active tab text,
-toolbar icons, toolbar text and New Tab links/headers, plus a green border on
-the extension icon. The base variants keep the normal palette.
+All eight themes have the active tab lifted onto the toolbar colour, a distinct
+omnibox surface and a soft, dotted New Tab background. Light themes use a
+Uni-blue tab strip; dark themes use a strip darker than the page. Green is the
+accent throughout: even the base variants use Uni green for toolbar icons and
+the New Tab heading.
+
+The **Outlined** variants push the green further — active tab text, toolbar text
+and New Tab links/headers are green too, and the extension icon gets a green
+border.
+
+Chrome has a small, fixed theme API: it cannot draw tab borders or custom
+toolbar widgets, and it ignores the old tab-separator and New Tab section
+colours. The themes therefore build depth the way the VS Code theme does — a
+blue strip on light themes and a darker strip on dark themes, the active tab on
+the toolbar colour, and a separate elevated omnibox surface — rather than with
+outlines.
 
 Chrome custom themes are static — there is no automatic system light/dark
 switch. Install the light or dark theme you want, and switch by loading the
@@ -43,4 +56,5 @@ theme per extension item, so upload each ZIP separately.
 scripts/generate-chrome.sh
 ```
 
-Requires `magick` (ImageMagick) for the icons and `jq` for pretty manifests.
+Requires `magick` (ImageMagick) for the icons and New Tab backgrounds and `jq`
+for pretty manifests.

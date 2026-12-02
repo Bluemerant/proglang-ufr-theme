@@ -10,35 +10,55 @@
   "name": "Uni Very Light (Outlined)",
   "theme": {
     "colors": {
+      "background_tab": [
+        175,
+        177,
+        216
+      ],
+      "background_tab_inactive": [
+        175,
+        177,
+        216
+      ],
+      "background_tab_incognito": [
+        175,
+        177,
+        216
+      ],
+      "background_tab_incognito_inactive": [
+        175,
+        177,
+        216
+      ],
       "bookmark_text": [
         0,
         0,
         0
       ],
       "button_background": [
-        246,
-        247,
-        251
+        255,
+        255,
+        255
       ],
       "frame": [
-        255,
-        255,
-        255
+        175,
+        177,
+        216
       ],
       "frame_inactive": [
-        255,
-        255,
-        255
+        175,
+        177,
+        216
       ],
       "frame_incognito": [
-        255,
-        255,
-        255
+        175,
+        177,
+        216
       ],
       "frame_incognito_inactive": [
-        255,
-        255,
-        255
+        175,
+        177,
+        216
       ],
       "ntp_background": [
         255,
@@ -55,16 +75,6 @@
         122,
         99
       ],
-      "ntp_section_link": [
-        0,
-        122,
-        99
-      ],
-      "ntp_section_text": [
-        0,
-        0,
-        0
-      ],
       "ntp_text": [
         0,
         0,
@@ -80,15 +90,25 @@
         0,
         0
       ],
-      "tab_background_separator": [
-        0,
-        160,
-        130
-      ],
       "tab_background_text": [
-        93,
-        107,
-        173
+        0,
+        0,
+        74
+      ],
+      "tab_background_text_inactive": [
+        0,
+        0,
+        74
+      ],
+      "tab_background_text_incognito": [
+        0,
+        0,
+        74
+      ],
+      "tab_background_text_incognito_inactive": [
+        0,
+        0,
+        74
       ],
       "tab_text": [
         0,
@@ -96,9 +116,9 @@
         99
       ],
       "toolbar": [
-        255,
-        255,
-        255
+        215,
+        216,
+        236
       ],
       "toolbar_button_icon": [
         0,
@@ -111,10 +131,15 @@
         99
       ]
     },
+    "images": {
+      "theme_ntp_background": "images/ntp-background.png"
+    },
     "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat",
       "ntp_logo_alternate": 0
     }
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
 
