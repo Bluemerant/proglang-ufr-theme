@@ -142,6 +142,10 @@ apply() {
     echo "  GTK + system colour scheme"
 
     command -v i3-msg >/dev/null && i3-msg -q reload 2>/dev/null && echo "  i3"
+    # i3 reload does not re-run exec_always, so set the desktop background here
+    if command -v xsetroot >/dev/null && [ -n "${DISPLAY:-}" ]; then
+        xsetroot -solid "$(awk '$2 == "$uni_desktop" { print $3 }' "$REPO/desktop/i3/$s.conf")" && echo "  desktop background"
+    fi
     [ -f "$HOME/.config/alacritty/alacritty.toml" ] && touch "$HOME/.config/alacritty/alacritty.toml" && echo "  alacritty"
     command -v dunstctl >/dev/null && dunstctl reload 2>/dev/null && echo "  dunst"
     command -v fish >/dev/null && fish -c "set -U uni_theme $s" && echo "  fish"
