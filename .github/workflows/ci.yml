@@ -35,5 +35,10 @@ jobs:
           ./scripts/generate-terminals.sh
           git diff --exit-code -- terminals
 
+      - name: Desktop themes in sync
+        run: |
+          ./scripts/generate-desktop.sh
+          git diff --exit-code -- desktop
+
       - name: Smoke test
         run: sh scripts/test.sh

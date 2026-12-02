@@ -79,6 +79,27 @@ for dir in chrome/*/; do
     done
 done
 
+# Linux desktop themes
+for scheme in unilight unidark univerylight univerydark; do
+    for path in \
+        "desktop/i3/$scheme.conf" \
+        "desktop/rofi/$scheme.rasi" \
+        "desktop/dunst/$scheme.conf" \
+        "desktop/fish/$scheme.fish" \
+        "desktop/gtk/$scheme/gtk-3.0/gtk.css" \
+        "desktop/gtk/$scheme/index.theme" \
+        "desktop/firefox/$scheme.css" \
+        "desktop/thunderbird/$scheme.css"; do
+        test -f "$path" || { echo "missing $path"; exit 1; }
+    done
+    grep -q "^\[$scheme\]" desktop/spicetify/Uni/color.ini || { echo "missing Spicetify scheme $scheme"; exit 1; }
+done
+test -f desktop/spicetify/Uni/user.css
+bash -n desktop/uni-theme
+if command -v fish >/dev/null 2>&1; then
+    for f in desktop/fish/*.fish; do fish -n "$f"; done
+fi
+
 # OpenCode themes
 python3 - <<'PY'
 import glob, json
@@ -90,4 +111,4 @@ for f in files:
     assert theme.get("$schema") and theme.get("base") and (theme.get("dark") or theme.get("light")), f
 PY
 
-echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, terminal and OpenCode themes OK"
+echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, terminal, desktop and OpenCode themes OK"
