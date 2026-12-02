@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+# uni-theme: switch a Linux desktop between the four proglang-ufr-theme schemes.
+#
+#   uni-theme unilight | unidark | univerylight | univerydark
+#             (aliases: light | dark | very-light | very-dark)
+#   uni-theme install     one-time links (GTK, Spicetify, dunst, fish)
+#   uni-theme current | list
+#
+# All files come from this checkout (desktop/, terminals/), generated from
+# lua/proglang_colors/init.lua. The active scheme's files are linked into
+# ~/.config/proglang-ufr-theme/current/, so app configs point at fixed paths:
+#
+#   i3        include ~/.config/proglang-ufr-theme/current/i3.conf
+#             include ~/.config/proglang-ufr-theme/current/i3-bar.conf
+#             (bar template with $uni_* names: ~/.config/proglang-ufr-theme/i3-bar.conf)
+#   rofi      @theme "~/.config/proglang-ufr-theme/current/rofi.rasi"
+#   alacritty [general] import = ["~/.config/proglang-ufr-theme/current/alacritty.toml"]
+#   kitty     include ~/.config/proglang-ufr-theme/current/kitty.conf
+#   Firefox / Thunderbird userChrome.css:
+#             @import url("file:///home/YOU/.config/proglang-ufr-theme/current/firefox.css");
+set -uo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+STATE="${XDG_CONFIG_HOME:-$HOME/.config}/proglang-ufr-theme"
+CUR="$STATE/current"
+SCHEMES="unilight unidark univerylight univerydark"
+
+usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+
+label() {
+    case "$1" in
+        unilight) echo "Uni Light" ;;
+        unidark) echo "Uni Dark" ;;
+        univerylight) echo "Uni Very Light" ;;
+        univerydark) echo "Uni Very Dark" ;;
+    esac
+}
+
+resolve() {
+    case "$1" in
+        light) echo unilight ;;
+        dark) echo unidark ;;
+        very-light) echo univerylight ;;
+        very-dark) echo univerydark ;;
+        *) echo "$1" ;;
+    esac
+}
+
+current() { cat "$STATE/scheme" 2>/dev/null || echo "none"; }
+
+install() {
+    local conf="${XDG_CONFIG_HOME:-$HOME/.config}"
+    mkdir -p "$STATE" "$HOME/.themes"
+    for s in $SCHEMES; do
+        ln -sfn "$REPO/desktop/gtk/$s" "$HOME/.themes/$s"
+    done
+    echo "GTK themes linked into ~/.themes"
+
+    if [ -d "$conf/spicetify" ] || command -v spicetify >/dev/null; then
+        mkdir -p "$conf/spicetify/Themes"
+        ln -sfn "$REPO/desktop/spicetify/Uni" "$conf/spicetify/Themes/Uni"
+        echo "Spicetify theme linked: Themes/Uni"
+    fi
+
+    if command -v dunst >/dev/null; then
+        mkdir -p "$conf/dunst/dunstrc.d"
+        ln -sfn "$CUR/dunst.conf" "$conf/dunst/dunstrc.d/90-proglang-ufr-theme.conf"
+        echo "dunst drop-in linked"
+    fi
+
+    if command -v fish >/dev/null; then
+        mkdir -p "$conf/fish/conf.d"
+        cat >"$conf/fish/conf.d/proglang-ufr-theme.fish" <<EOF
+# proglang-ufr-theme: colours of the active scheme; running shells follow
+# \`uni-theme\` through the universal variable uni_theme.
+function __proglang_ufr_theme --on-variable uni_theme
+    test -r "$CUR/fish.fish"; and source "$CUR/fish.fish"
+end
+__proglang_ufr_theme
+EOF
+        echo "fish conf.d snippet written"
+    fi
+    echo "Now add the lines from the top of this script to your app configs, then run: uni-theme dark"
+}
+
+set_ini() { # file key value  (inside [Settings])
+    local f="$1" k="$2" v="$3"
+    mkdir -p "$(dirname "$f")"
+    [ -f "$f" ] || printf '[Settings]\n' >"$f"
+    if grep -q "^$k=" "$f"; then
+        sed -i "s|^$k=.*|$k=$v|" "$f"
+    else
+        sed -i "0,/^\[Settings\]/s||[Settings]\n$k=$v|" "$f"
+    fi
+}
+
+apply() {
+    local s="$1" name dark
+    case " $SCHEMES " in *" $s "*) ;; *) echo "unknown scheme: $s (choose: $SCHEMES)"; exit 1 ;; esac
+    name="$(label "$s")"
+    case "$s" in *dark) dark=1 ;; *) dark=0 ;; esac
+    echo "→ $name"
+
+    mkdir -p "$CUR"
+    ln -sfn "$REPO/desktop/i3/$s.conf" "$CUR/i3.conf"
+    ln -sfn "$REPO/desktop/rofi/$s.rasi" "$CUR/rofi.rasi"
+    ln -sfn "$REPO/desktop/dunst/$s.conf" "$CUR/dunst.conf"
+    ln -sfn "$REPO/desktop/fish/$s.fish" "$CUR/fish.fish"
+    ln -sfn "$REPO/desktop/firefox/$s.css" "$CUR/firefox.css"
+    ln -sfn "$REPO/desktop/thunderbird/$s.css" "$CUR/thunderbird.css"
+    ln -sfn "$REPO/terminals/alacritty/$s.toml" "$CUR/alacritty.toml"
+    ln -sfn "$REPO/terminals/kitty/$s.conf" "$CUR/kitty.conf"
+    echo "$s" >"$STATE/scheme"
+
+    # i3 cannot use variables defined in an included file, so the bar block is
+    # a template (~/.config/proglang-ufr-theme/i3-bar.conf, using $uni_*) that
+    # is rendered with the scheme's colours into current/i3-bar.conf.
+    if [ -f "$STATE/i3-bar.conf" ]; then
+        local sedargs=()
+        while read -r _ var val; do
+            sedargs+=(-e "s/\\$var\\b/$val/g")
+        done < <(grep '^set \$uni_' "$REPO/desktop/i3/$s.conf" | sort -k2,2r)
+        sed "${sedargs[@]}" "$STATE/i3-bar.conf" >"$CUR/i3-bar.conf"
+    fi
+
+    # System light/dark (websites on "auto", browsers on "Device", libadwaita
+    # apps via the desktop portal) and the GTK theme (GTK 3 apps, and Brave or
+    # Chrome in "GTK" theme mode).
+    if command -v gsettings >/dev/null; then
+        gsettings set org.gnome.desktop.interface color-scheme "$([ $dark = 1 ] && echo prefer-dark || echo prefer-light)"
+        gsettings set org.gnome.desktop.interface gtk-theme "$s"
+    fi
+    set_ini "$HOME/.config/gtk-3.0/settings.ini" gtk-theme-name "$s"
+    set_ini "$HOME/.config/gtk-3.0/settings.ini" gtk-application-prefer-dark-theme "$dark"
+    set_ini "$HOME/.config/gtk-4.0/settings.ini" gtk-application-prefer-dark-theme "$dark"
+    # Running GTK apps only switch live through an XSETTINGS daemon.
+    if command -v xsettingsd >/dev/null; then
+        mkdir -p "$HOME/.config/xsettingsd"
+        printf 'Net/ThemeName "%s"\n' "$s" >"$HOME/.config/xsettingsd/xsettingsd.conf"
+        pkill -HUP -x xsettingsd || (xsettingsd >/dev/null 2>&1 &)
+    fi
+    echo "  GTK + system colour scheme"
+
+    command -v i3-msg >/dev/null && i3-msg -q reload 2>/dev/null && echo "  i3"
+    # i3 reload does not re-run exec_always, so set the desktop background here
+    if command -v xsetroot >/dev/null && [ -n "${DISPLAY:-}" ]; then
+        xsetroot -solid "$(awk '$2 == "$uni_desktop" { print $3 }' "$REPO/desktop/i3/$s.conf")" && echo "  desktop background"
+    fi
+    [ -f "$HOME/.config/alacritty/alacritty.toml" ] && touch "$HOME/.config/alacritty/alacritty.toml" && echo "  alacritty"
+    command -v dunstctl >/dev/null && dunstctl reload 2>/dev/null && echo "  dunst"
+    command -v fish >/dev/null && fish -c "set -U uni_theme $s" && echo "  fish"
+
+    local vs="$HOME/.config/Code/User/settings.json"
+    if [ -f "$vs" ] && grep -q '"workbench.colorTheme"' "$vs"; then
+        sed -i "s/\"workbench.colorTheme\": *\"[^\"]*\"/\"workbench.colorTheme\": \"$name\"/" "$vs" && echo "  VS Code"
+    fi
+
+    if command -v spicetify >/dev/null && [ "$(spicetify config current_theme 2>/dev/null)" = "Uni" ]; then
+        spicetify config color_scheme "$s" >/dev/null 2>&1
+        if spicetify apply -q >/dev/null 2>&1; then
+            echo "  Spotify (restart Spotify)"
+        else
+            echo "  Spotify: 'spicetify apply' failed, run it by hand to see why"
+        fi
+    fi
+}
+
+case "${1:-}" in
+    install) install ;;
+    current) current ;;
+    list) for s in $SCHEMES; do printf '%-13s %s\n' "$s" "$(label "$s")"; done ;;
+    "" | -h | --help) usage ;;
+    *) apply "$(resolve "$1")" ;;
+esac

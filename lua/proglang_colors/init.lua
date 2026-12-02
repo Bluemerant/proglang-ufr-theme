@@ -52,6 +52,8 @@ local function dark(overrides)
     return vim.tbl_extend("force", {
         background = "dark",
         bg = p.dunkelblau,
+        -- desktop wallpaper colour (i3/X root window); the generators read it
+        desktop_bg = p.dunkelblau,
         bg_alt = "#080c56",
         bg_sel = "#141c66",
         float_bg = "#080c56",
@@ -102,6 +104,8 @@ local function light(overrides)
     return vim.tbl_extend("force", {
         background = "light",
         bg = p.weiss,
+        -- plain white is too bright as a wallpaper; Sand keeps it calm
+        desktop_bg = p.sand,
         bg_alt = p.sand50,
         bg_sel = p.sand,
         float_bg = p.sand50,
@@ -150,6 +154,7 @@ M.themes = {
     unidark = dark(),
     univerydark = dark({
         bg = p.schwarz,
+        desktop_bg = p.schwarz,
         bg_alt = "#0b0b14",
         bg_sel = "#10142e",
         cursorline_bg = "#10142e",

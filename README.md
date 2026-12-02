@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
-Uni Freiburg colourschemes for Neovim, VS Code, Chrome, terminals and OpenCode,
+Uni Freiburg colourschemes for Neovim, VS Code, Chrome, terminals, OpenCode and
+the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify, Firefox, Thunderbird),
 plus an optional full-screen dashboard with a progλang logo.
 
 The repo ships three independent modules:
@@ -332,6 +333,17 @@ scripts/package-chrome.sh
 ```
 
 Chrome custom themes are static; light and dark are separate themes.
+
+## Linux desktop
+
+`desktop/` has i3, rofi, dunst, fish, GTK 3 (which Brave and Chrome follow in
+their "GTK" theme mode), Spicetify (Spotify), Firefox and Thunderbird themes,
+plus `desktop/uni-theme`, which switches all of them and the system light/dark
+preference at once. See `desktop/README.md`. Regenerate with:
+
+```sh
+scripts/generate-desktop.sh
+```
 
 ## Nix
 
