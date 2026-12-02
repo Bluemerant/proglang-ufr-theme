@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
-Uni Freiburg colourschemes for Neovim, VS Code, terminals, OpenCode and the Linux
-desktop (i3, rofi, dunst, fish, GTK, Spotify, Firefox, Thunderbird), plus an
-optional full-screen dashboard with a progλang logo.
+Uni Freiburg colourschemes for Neovim, VS Code, Chrome, terminals, OpenCode and
+the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify, Firefox, Thunderbird),
+plus an optional full-screen dashboard with a progλang logo.
 
 The repo ships three independent modules:
 
@@ -319,8 +319,11 @@ in your config). See `opencode/README.md`.
 ## Chrome
 
 `chrome/` contains eight Chrome themes: Uni Light, Uni Dark, Uni Very Light and
-Uni Very Dark, plus an **Outlined** variant of each with Uni-green active tab
-text, tab separators, toolbar icons and New Tab links/headers.
+Uni Very Dark, plus an **Outlined** variant of each. Light themes use a Uni-blue
+tab strip; dark themes use a strip darker than the page. All variants have the
+active tab lifted onto the toolbar colour, green toolbar icons, a distinct
+omnibox and a soft New Tab background. The outlined variants add green
+tab/toolbar text and New Tab links.
 
 Load unpacked from `chrome://extensions` (Developer mode → Load unpacked), or
 build Web Store ZIPs:
