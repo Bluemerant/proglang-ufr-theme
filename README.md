@@ -325,14 +325,30 @@ active tab lifted onto the toolbar colour, green toolbar icons, a distinct
 omnibox and a soft New Tab background. The outlined variants add green
 tab/toolbar text and New Tab links.
 
-Load unpacked from `chrome://extensions` (Developer mode → Load unpacked), or
-build Web Store ZIPs:
+### Use in Chrome
+
+1. Open `chrome://extensions`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select one theme directory, for example
+   `chrome/unidark`, `chrome/unilight`, or one of the `-outlined` variants.
+   Select the folder that contains `manifest.json`; do not select a ZIP.
+4. To switch between light and dark, load another theme directory. Chrome uses
+   one theme at a time, so the new one replaces the previous theme.
+5. To return to the default look, remove the theme from `chrome://extensions`.
+
+Chrome reads `manifest.json` and applies the theme immediately. The static
+themes are intentionally separate: there is no automatic system light/dark
+switching.
+
+### Package for the Chrome Web Store
 
 ```sh
 scripts/package-chrome.sh
 ```
 
-Chrome custom themes are static; light and dark are separate themes.
+This writes one ZIP per theme to `dist/chrome/`. The ZIPs are only for Web Store
+uploads; for local use, load the unpacked folders above. The Chrome Web Store
+takes one theme per extension item, so upload each ZIP separately.
 
 ## Linux desktop
 
