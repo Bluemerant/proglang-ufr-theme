@@ -283,22 +283,51 @@ Commands: `:Dashboard`, `:DashboardClearCache`. Default keys: `r` recent, `f` fi
 
 ## VS Code
 
-`vscode/` is a VS Code extension with the same themes plus an **Outlined**
-variant of each one: **Uni Dark**, **Uni Light**, **Uni Very Dark**,
-**Uni Very Light**, and their `(Outlined)` versions with structural separators
-in Uni green.
+`vscode/` is a VS Code extension with the Uni palette:
+
+- **Uni Light** / **Uni Light (Outlined)**
+- **Uni Very Light** / **Uni Very Light (Outlined)**
+- **Uni Dark** / **Uni Dark (Outlined)** — the recovered very-dark theme (Uni black)
+- **Uni Blue** / **Uni Blue (Outlined)** — the former blue Uni Dark, now with more Uni green
+- **Uni Sand** — uniform sand backgrounds, Solarized-style
+- **Uni Pink** — white editor and file picker with Rosa accents
+- **Uni Green Light** — soft Grün 20 background with green/blue code and rosa highlights
+- **Uni Green Dark** — deep green surfaces with rosa and mint accents
+
+Only the four original themes (Light, Very Light, Dark, Blue) have Outlined
+variants. Sand and Green intentionally do not. The theme JSON is generated from
+the Neovim palette, so both stay in sync:
 
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.1.1.vsix
+code --install-extension proglang-ufr-theme-0.7.0.vsix
 ```
 
-The theme JSON is generated from the Neovim palette, so both stay in sync:
+Regenerate the theme JSON with:
 
 ```sh
 scripts/generate-vscode.sh
 ```
+
+### Building VSIX artifacts
+
+`.github/workflows/build-vscode.yml` builds the extension on `v*` tags and on
+manual runs. It runs the test suite, packages the VSIX, writes a SHA-256
+checksum, and uploads both as a downloadable workflow artifact. It does **not**
+publish to any Marketplace.
+
+To build a release artifact:
+
+```sh
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Then download `proglang-ufr-theme-0.2.0` from the workflow run’s **Artifacts**
+section. The tag must match `vscode/package.json`.
+
+You can also run it manually from **Actions → build-vscode → Run workflow**.
 
 ## Terminal themes
 

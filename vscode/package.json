@@ -1,102 +1,124 @@
 {
-    "name": "proglang-ufr-theme",
-    "displayName": "ProgLang UFR Theme",
-    "description": "Uni Freiburg colourschemes for VS Code: Uni Dark, Uni Light, Uni Very Dark and Uni Very Light.",
-    "version": "0.1.1",
-    "publisher": "Bluemerant",
-    "license": "MIT",
-    "engines": {
-        "vscode": "^1.70.0"
-    },
-    "categories": [
-        "Themes"
-    ],
-    "keywords": [
-        "theme",
-        "dark",
-        "light",
-        "university",
-        "freiburg",
-        "proglang"
-    ],
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/Bluemerant/proglang-ufr-theme.git",
-        "directory": "vscode"
-    },
-    "galleryBanner": {
-        "color": "#00004a",
-        "theme": "dark"
-    },
-    "contributes": {
-        "themes": [
-            {
-                "label": "Uni Dark",
-                "uiTheme": "vs-dark",
-                "path": "./themes/unidark.json"
-            },
-            {
-                "label": "Uni Light",
-                "uiTheme": "vs",
-                "path": "./themes/unilight.json"
-            },
-            {
-                "label": "Uni Very Dark",
-                "uiTheme": "vs-dark",
-                "path": "./themes/univerydark.json"
-            },
-            {
-                "label": "Uni Very Light",
-                "uiTheme": "vs",
-                "path": "./themes/univerylight.json"
-            },
-            {
-                "label": "Uni Dark (Outlined)",
-                "uiTheme": "vs-dark",
-                "path": "./themes/unidark-outlined.json"
-            },
-            {
-                "label": "Uni Light (Outlined)",
-                "uiTheme": "vs",
-                "path": "./themes/unilight-outlined.json"
-            },
-            {
-                "label": "Uni Very Dark (Outlined)",
-                "uiTheme": "vs-dark",
-                "path": "./themes/univerydark-outlined.json"
-            },
-            {
-                "label": "Uni Very Light (Outlined)",
-                "uiTheme": "vs",
-                "path": "./themes/univerylight-outlined.json"
-            }
-        ],
-        "colors": [
-            {
-                "id": "proglang.outlined.file",
-                "description": "Outlined dark themes: file label colour",
-                "defaults": {
-                    "dark": "#f5c2ed",
-                    "light": "#b52731",
-                    "highContrast": "#f5c2ed",
-                    "highContrastLight": "#b52731"
-                }
-            },
-            {
-                "id": "proglang.outlined.directory",
-                "description": "Outlined dark themes: directory label colour",
-                "defaults": {
-                    "dark": "#ffe863",
-                    "light": "#8f6b30",
-                    "highContrast": "#ffe863",
-                    "highContrastLight": "#8f6b30"
-                }
-            }
-        ]
-    },
-    "main": "./extension.js",
-    "activationEvents": [
-        "onStartupFinished"
-    ],
-    "icon": "./icon.png"
+	"name": "proglang-ufr-theme",
+	"displayName": "ProgLang UFR Theme",
+	"description": "Uni Freiburg colourschemes for VS Code: Uni Light, Uni Very Light, Uni Dark, Uni Blue, Uni Sand, Uni Pink, Uni Green Light and Uni Green Dark.",
+	"version": "0.7.0",
+	"publisher": "Bluemerant",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.70.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"keywords": [
+		"theme",
+		"dark",
+		"light",
+		"university",
+		"freiburg",
+		"proglang",
+		"sand",
+		"green"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Bluemerant/proglang-ufr-theme.git",
+		"directory": "vscode"
+	},
+	"galleryBanner": {
+		"color": "#00002e",
+		"theme": "dark"
+	},
+	"contributes": {
+		"themes": [
+			{
+				"label": "Uni Light",
+				"uiTheme": "vs",
+				"path": "./themes/unilight.json"
+			},
+			{
+				"label": "Uni Light (Outlined)",
+				"uiTheme": "vs",
+				"path": "./themes/unilight-outlined.json"
+			},
+			{
+				"label": "Uni Very Light",
+				"uiTheme": "vs",
+				"path": "./themes/univerylight.json"
+			},
+			{
+				"label": "Uni Very Light (Outlined)",
+				"uiTheme": "vs",
+				"path": "./themes/univerylight-outlined.json"
+			},
+			{
+				"label": "Uni Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/unidark.json"
+			},
+			{
+				"label": "Uni Dark (Outlined)",
+				"uiTheme": "vs-dark",
+				"path": "./themes/unidark-outlined.json"
+			},
+			{
+				"label": "Uni Blue",
+				"uiTheme": "vs-dark",
+				"path": "./themes/uniblue.json"
+			},
+			{
+				"label": "Uni Blue (Outlined)",
+				"uiTheme": "vs-dark",
+				"path": "./themes/uniblue-outlined.json"
+			},
+			{
+				"label": "Uni Sand",
+				"uiTheme": "vs",
+				"path": "./themes/unisand.json"
+			},
+			{
+				"label": "Uni Pink",
+				"uiTheme": "vs",
+				"path": "./themes/unipink.json"
+			},
+			{
+				"label": "Uni Green Light",
+				"uiTheme": "vs",
+				"path": "./themes/unigreenlight.json"
+			},
+			{
+				"label": "Uni Green Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/unigreendark.json"
+			}
+		],
+		"colors": [
+			{
+				"id": "proglang.outlined.file",
+				"description": "Outlined dark themes: file label colour",
+				"defaults": {
+					"dark": "#f5c2ed",
+					"light": "#b52731",
+					"highContrast": "#f5c2ed",
+					"highContrastLight": "#b52731"
+				}
+			},
+			{
+				"id": "proglang.outlined.directory",
+				"description": "Outlined dark themes: directory label colour",
+				"defaults": {
+					"dark": "#ffe863",
+					"light": "#8f6b30",
+					"highContrast": "#ffe863",
+					"highContrastLight": "#8f6b30"
+				}
+			}
+		]
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"icon": "./icon.png"
 }

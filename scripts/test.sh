@@ -37,7 +37,20 @@ if command -v jq >/dev/null 2>&1; then
     for theme in vscode/themes/*.json; do
         jq -e '.type and .colors and .tokenColors' "$theme" >/dev/null
     done
-    jq -e '.contributes.themes | length == 8' vscode/package.json >/dev/null
+    jq -e '.contributes.themes | length == 12' vscode/package.json >/dev/null
+    jq -e '
+        ([.contributes.themes[].label] | index("Uni Dark")) and
+        ([.contributes.themes[].label] | index("Uni Dark (Outlined)")) and
+        ([.contributes.themes[].label] | index("Uni Blue")) and
+        ([.contributes.themes[].label] | index("Uni Blue (Outlined)")) and
+        ([.contributes.themes[].label] | index("Uni Sand")) and
+        ([.contributes.themes[].label] | index("Uni Pink")) and
+        ([.contributes.themes[].label] | index("Uni Green Light")) and
+        ([.contributes.themes[].label] | index("Uni Green Dark")) and
+        (([.contributes.themes[].label] | index("Uni Very Dark")) | not) and
+        (([.contributes.themes[].label] | index("Uni Light Blue")) | not) and
+        ([.contributes.themes[].label | select(test("Uni (Sand|Pink|Green Light|Green Dark) \\(Outlined\\)"))] | length == 0)
+    ' vscode/package.json >/dev/null
     jq -e '.main == "./extension.js" and (.contributes.colors | length == 2)' vscode/package.json >/dev/null
 fi
 if command -v node >/dev/null 2>&1; then

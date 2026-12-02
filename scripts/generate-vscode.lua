@@ -4,15 +4,79 @@
 --   nvim --headless --clean --cmd "set rtp+=$PWD" -l scripts/generate-vscode.lua vscode/themes
 
 local colors = require("proglang_colors")
+local p = colors.palette
 
 local out_dir = (arg and arg[1]) or "vscode/themes"
 vim.fn.mkdir(out_dir, "p")
 
-local labels = {
-    unilight = "Uni Light",
-    unidark = "Uni Dark",
-    univerylight = "Uni Very Light",
-    univerydark = "Uni Very Dark",
+local theme_specs = {
+    { key = "unilight", output = "unilight", label = "Uni Light", outlined = true },
+    { key = "univerylight", output = "univerylight", label = "Uni Very Light", outlined = true },
+    { key = "univerydark", output = "unidark", label = "Uni Dark", outlined = true },
+    { key = "uniblue", output = "uniblue", label = "Uni Blue", outlined = true },
+    { key = "unisand", output = "unisand", label = "Uni Sand", outlined = false },
+    {
+        key = "unipink",
+        output = "unipink",
+        label = "Uni Pink",
+        outlined = false,
+        ui = {
+            ["activityBarBadge.background"] = p.rosa,
+            ["activityBarBadge.foreground"] = p.schwarz,
+            ["badge.background"] = p.gruen,
+            ["badge.foreground"] = p.weiss,
+            ["progressBar.background"] = p.gruen,
+            ["statusBarItem.remoteBackground"] = p.rosa,
+            ["statusBarItem.remoteForeground"] = p.schwarz,
+            ["gitDecoration.modifiedResourceForeground"] = p.braun,
+            ["gitDecoration.conflictingResourceForeground"] = p.rot_dunkel,
+            ["gitDecoration.submoduleResourceForeground"] = p.blau,
+            ["scrollbarSlider.background"] = "#f5c2ed55",
+            ["scrollbarSlider.hoverBackground"] = "#f5c2ed88",
+            ["scrollbarSlider.activeBackground"] = "#f5c2edbb",
+            ["scrollbar.shadow"] = "#00000000",
+        },
+    },
+    {
+        key = "unigreenlight",
+        output = "unigreenlight",
+        label = "Uni Green Light",
+        outlined = false,
+        ui = {
+            ["activityBarBadge.background"] = p.rosa,
+            ["activityBarBadge.foreground"] = p.schwarz,
+            ["badge.background"] = p.gruen,
+            ["badge.foreground"] = p.schwarz,
+            ["progressBar.background"] = p.gruen,
+            ["statusBarItem.remoteBackground"] = p.blau,
+            ["statusBarItem.remoteForeground"] = p.weiss,
+            ["gitDecoration.modifiedResourceForeground"] = p.braun,
+            ["gitDecoration.conflictingResourceForeground"] = p.rot_dunkel,
+            ["gitDecoration.submoduleResourceForeground"] = p.blau,
+        },
+    },
+    {
+        key = "unigreendark",
+        output = "unigreendark",
+        label = "Uni Green Dark",
+        outlined = false,
+        ui = {
+            ["activityBarBadge.background"] = p.gelb,
+            ["activityBarBadge.foreground"] = p.schwarz,
+            ["badge.background"] = p.rosa,
+            ["badge.foreground"] = p.schwarz,
+            ["progressBar.background"] = p.gelb,
+            ["statusBarItem.remoteBackground"] = p.blau40,
+            ["statusBarItem.remoteForeground"] = p.schwarz,
+            ["gitDecoration.modifiedResourceForeground"] = p.gelb,
+            ["gitDecoration.conflictingResourceForeground"] = p.rosa,
+            ["gitDecoration.submoduleResourceForeground"] = p.blau40,
+            ["scrollbarSlider.background"] = "#f5c2ed55",
+            ["scrollbarSlider.hoverBackground"] = "#f5c2ed88",
+            ["scrollbarSlider.activeBackground"] = "#f5c2edbb",
+            ["scrollbar.shadow"] = "#00000000",
+        },
+    },
 }
 
 -- Uni green: focus and active outlines across all themes.
@@ -246,6 +310,16 @@ local function encode(value)
     return encoded
 end
 
+local function with_alpha(hex, alpha)
+    if type(hex) ~= "string" then
+        return hex
+    end
+    if #hex == 9 then
+        hex = hex:sub(1, 7)
+    end
+    return hex .. alpha
+end
+
 local function workbench(t, outlined)
     local dark = t.background == "dark"
     local structural = outlined and OUTLINE or t.border
@@ -456,6 +530,15 @@ local function workbench(t, outlined)
         ["dropdown.background"] = t.float_bg,
         ["dropdown.foreground"] = t.fg,
         ["dropdown.border"] = structural,
+
+        ["quickInput.background"] = t.float_bg,
+        ["quickInput.foreground"] = t.fg,
+        ["quickInput.border"] = structural,
+        ["quickInputList.focusBackground"] = t.pmenu_sel_bg,
+        ["quickInputList.focusForeground"] = t.pmenu_sel_fg,
+        ["quickInputList.groupHeaderBackground"] = t.bg_alt,
+        ["quickInputList.groupHeaderForeground"] = t.heading,
+
         ["widget.border"] = structural,
         ["menu.border"] = structural,
         ["menu.separatorBackground"] = structural,
@@ -495,9 +578,9 @@ local function workbench(t, outlined)
         ["peekViewTitleLabel.foreground"] = t.heading,
         ["peekViewTitleDescription.foreground"] = t.muted,
 
-        ["scrollbarSlider.background"] = t.bg_sel .. "66",
-        ["scrollbarSlider.hoverBackground"] = t.subtle .. "80",
-        ["scrollbarSlider.activeBackground"] = t.muted .. "99",
+        ["scrollbarSlider.background"] = with_alpha(t.bg_sel, "66"),
+        ["scrollbarSlider.hoverBackground"] = with_alpha(t.subtle, "80"),
+        ["scrollbarSlider.activeBackground"] = with_alpha(t.muted, "99"),
 
         ["minimap.background"] = t.bg,
         ["minimap.selectionHighlight"] = t.visual_bg,
@@ -687,25 +770,32 @@ local function semantic(t)
     }
 end
 
-local variants = {
-    { suffix = "", label = "", outlined = false },
-    { suffix = "-outlined", label = " (Outlined)", outlined = true },
-}
+for _, spec in ipairs(theme_specs) do
+    local t = assert(colors.get(spec.key), "missing theme " .. spec.key)
+    local variants = { { suffix = "", label = "", outlined = false } }
+    if spec.outlined then
+        variants[#variants + 1] = { suffix = "-outlined", label = " (Outlined)", outlined = true }
+    end
 
-for _, name in ipairs(colors.names()) do
-    local t = colors.get(name)
     for _, variant in ipairs(variants) do
+        local theme_colors = workbench(t, variant.outlined)
+        if spec.ui then
+            for key, value in pairs(spec.ui) do
+                theme_colors[key] = value
+            end
+        end
+
         local theme = {
             ["$schema"] = "vscode://schemas/color-theme",
-            name = (labels[name] or name) .. variant.label,
+            name = spec.label .. variant.label,
             type = t.background,
             semanticHighlighting = true,
-            colors = workbench(t, variant.outlined),
+            colors = theme_colors,
             tokenColors = token_colors(t),
             semanticTokenColors = semantic(t),
         }
 
-        local path = out_dir .. "/" .. name .. variant.suffix .. ".json"
+        local path = out_dir .. "/" .. (spec.output or spec.key) .. variant.suffix .. ".json"
         local file = assert(io.open(path, "w"))
         file:write(encode(theme))
         file:write("\n")

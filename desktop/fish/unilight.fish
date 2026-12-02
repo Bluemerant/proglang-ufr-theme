@@ -2,7 +2,7 @@
 set --global fish_color_normal 000000
 set --global fish_color_command 0030f2 --bold
 set --global fish_color_keyword 9d00ec
-set --global fish_color_quote 007a63
+set --global fish_color_quote 00a082
 set --global fish_color_redirection 5D6BAD
 set --global fish_color_end 5D6BAD
 set --global fish_color_error b52731
@@ -13,9 +13,9 @@ set --global fish_color_operator 9d00ec
 set --global fish_color_escape 9d00ec
 set --global fish_color_autosuggestion AFB1D8
 set --global fish_color_valid_path --underline
-set --global fish_color_cwd 007a63
+set --global fish_color_cwd 00a082
 set --global fish_color_cwd_root b52731
-set --global fish_color_user 007a63
+set --global fish_color_user 00a082
 set --global fish_color_host 0969da
 set --global fish_color_host_remote 8f6b30
 set --global fish_color_status b52731

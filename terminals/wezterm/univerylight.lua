@@ -8,7 +8,7 @@ return {
     selection_bg = "#D7D8EC",
     selection_fg = "#00004a",
     ansi = {
-        "#000000", "#b52731", "#007a63", "#8f6b30",
+        "#000000", "#b52731", "#00a082", "#8f6b30",
         "#344A9A", "#9d00ec", "#0969da", "#D7D8EC",
     },
     brights = {

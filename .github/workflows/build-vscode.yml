@@ -1,0 +1,75 @@
+name: build-vscode
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-vscode-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+
+      - name: Read extension version
+        id: version
+        run: |
+          version=$(jq -r .version vscode/package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check tag matches extension version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          expected="v${{ steps.version.outputs.version }}"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match vscode/package.json version $expected" >&2
+            exit 1
+          fi
+
+      - name: Test and package
+        run: sh scripts/package-vscode.sh
+
+      - name: Write checksum
+        run: |
+          cd dist
+          sha256sum "proglang-ufr-theme-${{ steps.version.outputs.version }}.vsix" \
+            > "proglang-ufr-theme-${{ steps.version.outputs.version }}.vsix.sha256"
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: proglang-ufr-theme-${{ steps.version.outputs.version }}
+          path: |
+            dist/proglang-ufr-theme-${{ steps.version.outputs.version }}.vsix
+            dist/proglang-ufr-theme-${{ steps.version.outputs.version }}.vsix.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Summary
+        run: |
+          {
+            echo "### ProgLang UFR Theme VSIX"
+            echo
+            echo "- Version: \`${{ steps.version.outputs.version }}\`"
+            echo "- Artifact: \`proglang-ufr-theme-${{ steps.version.outputs.version }}\`"
+            echo "- Download it from the **Artifacts** section of this workflow run."
+            echo
+            echo "Publishing to the Marketplace/Open VSX is left to the maintainer."
+          } >> "$GITHUB_STEP_SUMMARY"
