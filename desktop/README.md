@@ -45,6 +45,7 @@ Add these once:
 ```text
 # ~/.config/i3/config
 include ~/.config/proglang-ufr-theme/current/i3.conf
+include ~/.config/proglang-ufr-theme/current/i3-bar.conf
 
 # ~/.config/rofi/config.rasi
 @theme "~/.config/proglang-ufr-theme/current/rofi.rasi"
@@ -56,8 +57,16 @@ import = ["~/.config/proglang-ufr-theme/current/alacritty.toml"]
 
 ### i3 bar
 
-i3 cannot include part of a `bar {}` block, so the i3 file defines variables
-for your own bar instead (an example is at the bottom of each file):
+i3 cannot include part of a `bar {}` block, and it cannot use variables
+defined in an included file. So put your bar block in
+`~/.config/proglang-ufr-theme/i3-bar.conf`, using the `$uni_*` names, and
+include the rendered copy in your i3 config:
+
+```text
+include ~/.config/proglang-ufr-theme/current/i3-bar.conf
+```
+
+`uni-theme` replaces the names with the active scheme's colours on every switch:
 
 ```text
 bar {

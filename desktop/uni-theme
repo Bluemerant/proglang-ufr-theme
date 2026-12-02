@@ -11,6 +11,8 @@
 # ~/.config/proglang-ufr-theme/current/, so app configs point at fixed paths:
 #
 #   i3        include ~/.config/proglang-ufr-theme/current/i3.conf
+#             include ~/.config/proglang-ufr-theme/current/i3-bar.conf
+#             (bar template with $uni_* names: ~/.config/proglang-ufr-theme/i3-bar.conf)
 #   rofi      @theme "~/.config/proglang-ufr-theme/current/rofi.rasi"
 #   alacritty [general] import = ["~/.config/proglang-ufr-theme/current/alacritty.toml"]
 #   kitty     include ~/.config/proglang-ufr-theme/current/kitty.conf
@@ -109,6 +111,17 @@ apply() {
     ln -sfn "$REPO/terminals/alacritty/$s.toml" "$CUR/alacritty.toml"
     ln -sfn "$REPO/terminals/kitty/$s.conf" "$CUR/kitty.conf"
     echo "$s" >"$STATE/scheme"
+
+    # i3 cannot use variables defined in an included file, so the bar block is
+    # a template (~/.config/proglang-ufr-theme/i3-bar.conf, using $uni_*) that
+    # is rendered with the scheme's colours into current/i3-bar.conf.
+    if [ -f "$STATE/i3-bar.conf" ]; then
+        local sedargs=()
+        while read -r _ var val; do
+            sedargs+=(-e "s/\\$var\\b/$val/g")
+        done < <(grep '^set \$uni_' "$REPO/desktop/i3/$s.conf" | sort -k2,2r)
+        sed "${sedargs[@]}" "$STATE/i3-bar.conf" >"$CUR/i3-bar.conf"
+    fi
 
     # System light/dark (websites on "auto", browsers on "Device", libadwaita
     # apps via the desktop portal) and the GTK theme (GTK 3 apps, and Brave or
