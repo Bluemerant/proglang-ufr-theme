@@ -305,7 +305,7 @@ decorators, macros, regexp, type parameters and related modifiers.
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.8.0.vsix
+code --install-extension proglang-ufr-theme-0.8.1.vsix
 ```
 
 Regenerate the theme JSON with:

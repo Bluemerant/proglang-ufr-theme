@@ -33,7 +33,7 @@ and Neovim palettes stay in sync.
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.8.0.vsix
+code --install-extension proglang-ufr-theme-0.8.1.vsix
 ```
 
 Then pick a theme with **Preferences: Color Theme** (`Ctrl/Cmd+K Ctrl/Cmd+T`).
@@ -56,11 +56,11 @@ runs the tests, packages the VSIX, creates a SHA-256 checksum, and uploads both
 as a workflow artifact. It does not publish to any Marketplace.
 
 ```sh
-git tag v0.8.0
-git push origin v0.8.0
+git tag v0.8.1
+git push origin v0.8.1
 ```
 
-Download the artifact named `proglang-ufr-theme-0.8.0` from the workflow run.
+Download the artifact named `proglang-ufr-theme-0.8.1` from the workflow run.
 The tag must match `vscode/package.json`.
 
 ## License

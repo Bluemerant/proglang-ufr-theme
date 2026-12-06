@@ -10,8 +10,20 @@ local out_dir = (arg and arg[1]) or "vscode/themes"
 vim.fn.mkdir(out_dir, "p")
 
 local theme_specs = {
-    { key = "unilight", output = "unilight", label = "Uni Light", outlined = true },
-    { key = "univerylight", output = "univerylight", label = "Uni Very Light", outlined = true },
+    {
+        key = "unilight",
+        output = "unilight",
+        label = "Uni Light",
+        outlined = true,
+        tokens = { string = "#005f4d", ok = "#005f4d" },
+    },
+    {
+        key = "univerylight",
+        output = "univerylight",
+        label = "Uni Very Light",
+        outlined = true,
+        tokens = { string = "#005f4d", ok = "#005f4d" },
+    },
     { key = "univerydark", output = "unidark", label = "Uni Dark", outlined = true },
     { key = "uniblue", output = "uniblue", label = "Uni Blue", outlined = true },
     { key = "unisand", output = "unisand", label = "Uni Sand", outlined = false },
@@ -952,6 +964,10 @@ end
 
 for _, spec in ipairs(theme_specs) do
     local t = assert(colors.get(spec.key), "missing theme " .. spec.key)
+    local token_theme = t
+    if spec.tokens then
+        token_theme = vim.tbl_extend("force", t, spec.tokens)
+    end
     local variants = { { suffix = "", label = "", outlined = false } }
     if spec.outlined then
         variants[#variants + 1] = { suffix = "-outlined", label = " (Outlined)", outlined = true }
@@ -971,8 +987,8 @@ for _, spec in ipairs(theme_specs) do
             type = t.background,
             semanticHighlighting = true,
             colors = theme_colors,
-            tokenColors = token_colors(t),
-            semanticTokenColors = semantic(t),
+            tokenColors = token_colors(token_theme),
+            semanticTokenColors = semantic(token_theme),
         }
 
         local path = out_dir .. "/" .. (spec.output or spec.key) .. variant.suffix .. ".json"
