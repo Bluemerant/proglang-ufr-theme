@@ -114,7 +114,24 @@
 					"highContrastLight": "#8f6b30"
 				}
 			}
-		]
+		],
+		"commands": [
+			{
+				"command": "proglang.showStartPage",
+				"title": "Show ProgLang Start Page",
+				"category": "ProgLang"
+			}
+		],
+		"configuration": {
+			"title": "ProgLang",
+			"properties": {
+				"proglang.startPage.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Open the ProgLang start page in empty VS Code windows."
+				}
+			}
+		}
 	},
 	"main": "./extension.js",
 	"activationEvents": [
