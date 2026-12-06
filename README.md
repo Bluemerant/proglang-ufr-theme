@@ -298,10 +298,14 @@ Only the four original themes (Light, Very Light, Dark, Blue) have Outlined
 variants. Sand and Green intentionally do not. The theme JSON is generated from
 the Neovim palette, so both stay in sync:
 
+The themes also include language-specific TextMate tuning for **Python, Rust,
+Haskell, Lean, LaTeX, Markdown and JSON**, plus semantic-token colours for
+decorators, macros, regexp, type parameters and related modifiers.
+
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.7.2.vsix
+code --install-extension proglang-ufr-theme-0.8.0.vsix
 ```
 
 Regenerate the theme JSON with:

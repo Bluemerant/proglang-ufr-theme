@@ -427,19 +427,40 @@
   "name": "Uni Dark (Outlined)",
   "semanticHighlighting": true,
   "semanticTokenColors": {
+    "*.deprecated": {
+      "fontStyle": "strikethrough",
+      "foreground": "#868DC2"
+    },
     "class": "#f6f1e3",
     "comment": {
       "foreground": "#868DC2",
       "italic": true
     },
+    "comment.documentation": {
+      "foreground": "#868DC2",
+      "italic": true
+    },
+    "decorator": {
+      "foreground": "#f5c2ed",
+      "italic": true
+    },
     "enum": "#f6f1e3",
+    "enumMember": "#f5c2ed",
+    "event": "#ffffff",
     "function": "#ffffff",
     "interface": "#f6f1e3",
     "keyword": "#ffe863",
+    "macro": {
+      "foreground": "#f5c2ed"
+    },
     "method": "#ffffff",
+    "modifier": "#ffe863",
+    "namespace": "#f6f1e3",
     "number": "#f6f1e3",
+    "operator": "#AFB1D8",
     "parameter": "#AFB1D8",
     "property": "#AFB1D8",
+    "regexp": "#f5c2ed",
     "string": "#00a082",
     "struct": "#f6f1e3",
     "typeParameter": {
@@ -717,6 +738,289 @@
       ],
       "settings": {
         "foreground": "#ffe863"
+      }
+    },
+    {
+      "name": "Python decorator",
+      "scope": [
+        "meta.function.decorator.python",
+        "entity.name.function.decorator.python",
+        "punctuation.definition.decorator.python"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "Python docstring",
+      "scope": [
+        "string.quoted.docstring.multi.python",
+        "string.quoted.docstring.single.python"
+      ],
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#868DC2"
+      }
+    },
+    {
+      "name": "Python builtin / exception",
+      "scope": [
+        "support.function.builtin.python",
+        "support.type.exception.python"
+      ],
+      "settings": {
+        "foreground": "#ffffff"
+      }
+    },
+    {
+      "name": "Rust macro",
+      "scope": [
+        "entity.name.function.macro.rust",
+        "support.macro.rust",
+        "meta.macro.rust"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "Rust attribute",
+      "scope": [
+        "meta.attribute.rust",
+        "punctuation.definition.attribute.rust"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "Rust lifetime",
+      "scope": [
+        "storage.modifier.lifetime.rust",
+        "entity.name.type.lifetime.rust",
+        "punctuation.definition.lifetime.rust"
+      ],
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Rust type parameter",
+      "scope": [
+        "entity.name.type.parameter.rust"
+      ],
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Rust trait",
+      "scope": [
+        "entity.name.type.trait.rust"
+      ],
+      "settings": {
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Haskell type",
+      "scope": [
+        "entity.name.type.haskell",
+        "entity.name.type.class.haskell",
+        "entity.name.type.constructor.haskell",
+        "support.type.haskell"
+      ],
+      "settings": {
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Haskell pragma",
+      "scope": [
+        "meta.preprocessor.haskell"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "Lean type",
+      "scope": [
+        "entity.name.type.lean",
+        "support.type.lean"
+      ],
+      "settings": {
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Lean definition",
+      "scope": [
+        "entity.name.function.lean",
+        "entity.name.function.definition.lean"
+      ],
+      "settings": {
+        "foreground": "#ffffff"
+      }
+    },
+    {
+      "name": "Lean keyword / tactic",
+      "scope": [
+        "keyword.other.lean",
+        "keyword.control.lean",
+        "keyword.control.tactic.lean"
+      ],
+      "settings": {
+        "foreground": "#ffe863"
+      }
+    },
+    {
+      "name": "Lean constant",
+      "scope": [
+        "constant.language.lean"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "LaTeX command",
+      "scope": [
+        "support.function.general.tex",
+        "support.function.section.tex",
+        "entity.name.function.tex"
+      ],
+      "settings": {
+        "foreground": "#ffffff"
+      }
+    },
+    {
+      "name": "LaTeX control",
+      "scope": [
+        "keyword.control.tex"
+      ],
+      "settings": {
+        "foreground": "#ffe863"
+      }
+    },
+    {
+      "name": "LaTeX argument",
+      "scope": [
+        "variable.parameter.tex"
+      ],
+      "settings": {
+        "foreground": "#AFB1D8"
+      }
+    },
+    {
+      "name": "LaTeX math",
+      "scope": [
+        "string.other.math.tex",
+        "constant.other.math.tex"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "LaTeX environment",
+      "scope": [
+        "meta.function.environment.latex"
+      ],
+      "settings": {
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Markdown heading punctuation",
+      "scope": [
+        "punctuation.definition.heading.markdown"
+      ],
+      "settings": {
+        "foreground": "#ffe863"
+      }
+    },
+    {
+      "name": "Markdown quote",
+      "scope": [
+        "markup.quote.markdown"
+      ],
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#868DC2"
+      }
+    },
+    {
+      "name": "Markdown list",
+      "scope": [
+        "punctuation.definition.list.begin.markdown"
+      ],
+      "settings": {
+        "foreground": "#ffe863"
+      }
+    },
+    {
+      "name": "Markdown raw / fenced code",
+      "scope": [
+        "markup.inline.raw.string.markdown",
+        "markup.fenced_code.block.markdown"
+      ],
+      "settings": {
+        "foreground": "#00a082"
+      }
+    },
+    {
+      "name": "JSON property",
+      "scope": [
+        "support.type.property-name.json"
+      ],
+      "settings": {
+        "foreground": "#AFB1D8"
+      }
+    },
+    {
+      "name": "JSON constant",
+      "scope": [
+        "constant.language.json"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "JSON number",
+      "scope": [
+        "constant.numeric.json"
+      ],
+      "settings": {
+        "foreground": "#f6f1e3"
+      }
+    },
+    {
+      "name": "Regexp",
+      "scope": [
+        "string.regexp",
+        "string.regexp.python",
+        "string.regexp.rust",
+        "string.regexp.js",
+        "string.regexp.ts"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
+      }
+    },
+    {
+      "name": "Escape",
+      "scope": [
+        "constant.character.escape",
+        "constant.character.escape.python",
+        "constant.character.escape.rust",
+        "constant.character.escape.tex"
+      ],
+      "settings": {
+        "foreground": "#f5c2ed"
       }
     }
   ],

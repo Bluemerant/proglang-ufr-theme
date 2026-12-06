@@ -53,6 +53,9 @@ if command -v jq >/dev/null 2>&1; then
     ' vscode/package.json >/dev/null
     jq -e '.main == "./extension.js" and (.contributes.colors | length == 2)' vscode/package.json >/dev/null
 fi
+if command -v python3 >/dev/null 2>&1; then
+    python3 scripts/contrast-audit.py
+fi
 if command -v node >/dev/null 2>&1; then
     node --check vscode/extension.js
 fi

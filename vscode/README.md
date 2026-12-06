@@ -16,6 +16,11 @@ Uni Freiburg colourschemes for VS Code, using the official university palette:
 Only the four original themes (Light, Very Light, Dark, Blue) have Outlined
 variants. The Sand and Green themes intentionally do not.
 
+The themes include language-specific TextMate tuning for **Python, Rust,
+Haskell, Lean, LaTeX, Markdown and JSON**, plus semantic-token colours for
+decorators, macros, regexp, type parameters and related modifiers. Every theme
+passes the repository contrast audit for normal text (WCAG AA, 4.5:1).
+
 The theme JSON is generated from `lua/proglang_colors/init.lua`, so the VS Code
 and Neovim palettes stay in sync.
 
@@ -28,7 +33,7 @@ and Neovim palettes stay in sync.
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.7.2.vsix
+code --install-extension proglang-ufr-theme-0.8.0.vsix
 ```
 
 Then pick a theme with **Preferences: Color Theme** (`Ctrl/Cmd+K Ctrl/Cmd+T`).
@@ -51,11 +56,11 @@ runs the tests, packages the VSIX, creates a SHA-256 checksum, and uploads both
 as a workflow artifact. It does not publish to any Marketplace.
 
 ```sh
-git tag v0.7.2
-git push origin v0.7.2
+git tag v0.8.0
+git push origin v0.8.0
 ```
 
-Download the artifact named `proglang-ufr-theme-0.7.2` from the workflow run.
+Download the artifact named `proglang-ufr-theme-0.8.0` from the workflow run.
 The tag must match `vscode/package.json`.
 
 ## License

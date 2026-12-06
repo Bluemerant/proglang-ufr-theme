@@ -24,7 +24,7 @@ local theme_specs = {
             ["activityBarBadge.background"] = p.rosa,
             ["activityBarBadge.foreground"] = p.schwarz,
             ["badge.background"] = p.gruen,
-            ["badge.foreground"] = p.weiss,
+            ["badge.foreground"] = p.schwarz,
             ["progressBar.background"] = p.gruen,
             ["statusBarItem.remoteBackground"] = p.rosa,
             ["statusBarItem.remoteForeground"] = p.schwarz,
@@ -747,11 +747,182 @@ local function token_colors(t)
         { name = "Diff inserted", scope = { "markup.inserted" }, settings = { foreground = t.ok } },
         { name = "Diff deleted", scope = { "markup.deleted" }, settings = { foreground = t.error } },
         { name = "Diff changed", scope = { "markup.changed" }, settings = { foreground = t.warn } },
+
+        -- Language-specific tuning -------------------------------------
+        {
+            name = "Python decorator",
+            scope = {
+                "meta.function.decorator.python",
+                "entity.name.function.decorator.python",
+                "punctuation.definition.decorator.python",
+            },
+            settings = { foreground = t.preproc },
+        },
+        {
+            name = "Python docstring",
+            scope = { "string.quoted.docstring.multi.python", "string.quoted.docstring.single.python" },
+            settings = { foreground = t.comment, fontStyle = "italic" },
+        },
+        {
+            name = "Python builtin / exception",
+            scope = { "support.function.builtin.python", "support.type.exception.python" },
+            settings = { foreground = t.func },
+        },
+        {
+            name = "Rust macro",
+            scope = { "entity.name.function.macro.rust", "support.macro.rust", "meta.macro.rust" },
+            settings = { foreground = t.preproc },
+        },
+        {
+            name = "Rust attribute",
+            scope = { "meta.attribute.rust", "punctuation.definition.attribute.rust" },
+            settings = { foreground = t.preproc },
+        },
+        {
+            name = "Rust lifetime",
+            scope = {
+                "storage.modifier.lifetime.rust",
+                "entity.name.type.lifetime.rust",
+                "punctuation.definition.lifetime.rust",
+            },
+            settings = { foreground = t.type, fontStyle = "italic" },
+        },
+        {
+            name = "Rust type parameter",
+            scope = { "entity.name.type.parameter.rust" },
+            settings = { foreground = t.type, fontStyle = "italic" },
+        },
+        {
+            name = "Rust trait",
+            scope = { "entity.name.type.trait.rust" },
+            settings = { foreground = t.type },
+        },
+        {
+            name = "Haskell type",
+            scope = {
+                "entity.name.type.haskell",
+                "entity.name.type.class.haskell",
+                "entity.name.type.constructor.haskell",
+                "support.type.haskell",
+            },
+            settings = { foreground = t.type },
+        },
+        {
+            name = "Haskell pragma",
+            scope = { "meta.preprocessor.haskell" },
+            settings = { foreground = t.preproc },
+        },
+        {
+            name = "Lean type",
+            scope = { "entity.name.type.lean", "support.type.lean" },
+            settings = { foreground = t.type },
+        },
+        {
+            name = "Lean definition",
+            scope = { "entity.name.function.lean", "entity.name.function.definition.lean" },
+            settings = { foreground = t.func },
+        },
+        {
+            name = "Lean keyword / tactic",
+            scope = { "keyword.other.lean", "keyword.control.lean", "keyword.control.tactic.lean" },
+            settings = { foreground = t.keyword },
+        },
+        {
+            name = "Lean constant",
+            scope = { "constant.language.lean" },
+            settings = { foreground = t.constant },
+        },
+        {
+            name = "LaTeX command",
+            scope = {
+                "support.function.general.tex",
+                "support.function.section.tex",
+                "entity.name.function.tex",
+            },
+            settings = { foreground = t.func },
+        },
+        {
+            name = "LaTeX control",
+            scope = { "keyword.control.tex" },
+            settings = { foreground = t.keyword },
+        },
+        {
+            name = "LaTeX argument",
+            scope = { "variable.parameter.tex" },
+            settings = { foreground = t.fg_dim },
+        },
+        {
+            name = "LaTeX math",
+            scope = { "string.other.math.tex", "constant.other.math.tex" },
+            settings = { foreground = t.constant },
+        },
+        {
+            name = "LaTeX environment",
+            scope = { "meta.function.environment.latex" },
+            settings = { foreground = t.type },
+        },
+        {
+            name = "Markdown heading punctuation",
+            scope = { "punctuation.definition.heading.markdown" },
+            settings = { foreground = t.keyword },
+        },
+        {
+            name = "Markdown quote",
+            scope = { "markup.quote.markdown" },
+            settings = { foreground = t.muted, fontStyle = "italic" },
+        },
+        {
+            name = "Markdown list",
+            scope = { "punctuation.definition.list.begin.markdown" },
+            settings = { foreground = t.keyword },
+        },
+        {
+            name = "Markdown raw / fenced code",
+            scope = { "markup.inline.raw.string.markdown", "markup.fenced_code.block.markdown" },
+            settings = { foreground = t.string },
+        },
+        {
+            name = "JSON property",
+            scope = { "support.type.property-name.json" },
+            settings = { foreground = t.fg_dim },
+        },
+        {
+            name = "JSON constant",
+            scope = { "constant.language.json" },
+            settings = { foreground = t.constant },
+        },
+        {
+            name = "JSON number",
+            scope = { "constant.numeric.json" },
+            settings = { foreground = t.number },
+        },
+        {
+            name = "Regexp",
+            scope = {
+                "string.regexp",
+                "string.regexp.python",
+                "string.regexp.rust",
+                "string.regexp.js",
+                "string.regexp.ts",
+            },
+            settings = { foreground = t.constant },
+        },
+        {
+            name = "Escape",
+            scope = {
+                "constant.character.escape",
+                "constant.character.escape.python",
+                "constant.character.escape.rust",
+                "constant.character.escape.tex",
+            },
+            settings = { foreground = t.constant },
+        },
     }
 end
 
 local function semantic(t)
     return {
+        ["namespace"] = t.type,
         ["class"] = t.type,
         ["struct"] = t.type,
         ["enum"] = t.type,
@@ -759,14 +930,23 @@ local function semantic(t)
         ["typeParameter"] = { foreground = t.type, italic = true },
         ["function"] = t.func,
         ["method"] = t.func,
+        ["macro"] = { foreground = t.preproc },
+        ["decorator"] = { foreground = t.preproc, italic = true },
         ["parameter"] = t.fg_dim,
         ["property"] = t.fg_dim,
         ["variable"] = t.fg,
         ["variable.readonly"] = t.constant,
+        ["enumMember"] = t.constant,
+        ["event"] = t.func,
         ["keyword"] = t.keyword,
+        ["modifier"] = t.keyword,
         ["comment"] = { foreground = t.comment, italic = true },
+        ["comment.documentation"] = { foreground = t.comment, italic = true },
         ["string"] = t.string,
         ["number"] = t.number,
+        ["regexp"] = t.constant,
+        ["operator"] = t.operator,
+        ["*.deprecated"] = { foreground = t.muted, fontStyle = "strikethrough" },
     }
 end
 
