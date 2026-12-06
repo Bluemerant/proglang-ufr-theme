@@ -1,0 +1,24 @@
+! Uni Green Dark — Xresources
+*.background: #001a17
+*.foreground: #daede7
+*.cursorColor: #daede7
+*.cursorColor2: #001a17
+*.colorBD: #ffffff
+*.colorUL: #daede7
+
+*.color0: #001a17
+*.color1: #ff5252
+*.color2: #00a082
+*.color3: #ffe863
+*.color4: #00a082
+*.color5: #f5c2ed
+*.color6: #7bc6b4
+*.color7: #daede7
+*.color8: #27b29b
+*.color9: #ff5252
+*.color10: #00a082
+*.color11: #fff1a1
+*.color12: #AFB1D8
+*.color13: #f5c2ed
+*.color14: #7bc6b4
+*.color15: #ffffff

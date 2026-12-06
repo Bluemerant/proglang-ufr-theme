@@ -1,8 +1,18 @@
 # Linux desktop themes
 
 Generated from the same palette as the Neovim, VS Code and terminal themes
-(`lua/proglang_colors/init.lua`), for the four schemes `unilight`, `unidark`,
-`univerylight` and `univerydark`:
+(`lua/proglang_colors/init.lua`), for the same schemes as the VS Code themes
+(`M.desktop_order` there):
+
+| Scheme | Name | | Scheme | Name |
+|---|---|---|---|---|
+| `univerylight` | Uni Very Light | | `univerydark` | Uni Dark |
+| `unilight` | Uni Light | | `uniblue` | Uni Blue |
+| `unisand` | Uni Sand | | `unigreendark` | Uni Green Dark |
+| `unipink` | Uni Pink | | | |
+| `unigreenlight` | Uni Green Light | | | |
+
+Files:
 
 | Path | App |
 |---|---|
@@ -11,7 +21,7 @@ Generated from the same palette as the Neovim, VS Code and terminal themes
 | `dunst/<scheme>.conf` | dunst (colours-only drop-in) |
 | `fish/<scheme>.fish` | fish syntax highlighting and pager |
 | `gtk/<scheme>/` | GTK 3 theme (Adwaita with Uni colours) |
-| `spicetify/Uni/` | Spotify via [Spicetify](https://spicetify.app), all four schemes |
+| `spicetify/Uni/` | Spotify via [Spicetify](https://spicetify.app), all schemes |
 | `firefox/<scheme>.css` | Firefox `userChrome.css` |
 | `thunderbird/<scheme>.css` | Thunderbird `userChrome.css` |
 | `uni-theme` | switches all of the above at once |
@@ -22,15 +32,17 @@ Regenerate after changing the palette:
 scripts/generate-desktop.sh
 ```
 
-The desktop background is the theme's `desktop_bg`: Dunkelblau, black, and
-Sand for both light schemes (plain white is too bright as a wallpaper).
+The desktop background is the theme's `desktop_bg`. Translucent palette
+colours (`#rrggbbaa`) are mixed onto the background, since i3, rofi, dunst and
+Spicetify only take solid colours.
 
 ## Switching everything: `uni-theme`
 
 ```sh
 ln -s "$PWD/desktop/uni-theme" ~/.local/bin/uni-theme
 uni-theme install          # links GTK themes, Spicetify, dunst, fish
-uni-theme dark             # or light, very-light, very-dark, unidark, ...
+uni-theme list             # the schemes and their names
+uni-theme sand             # or light, very-light, pink, green-light, dark, blue, green-dark, unisand, ...
 ```
 
 `uni-theme <scheme>` links the scheme's files into
@@ -38,7 +50,9 @@ uni-theme dark             # or light, very-light, very-dark, unidark, ...
 and never need editing again. It also sets the system light/dark preference
 (`gsettings … color-scheme`, so websites on "auto" and browsers on "Device"
 follow) and the GTK theme, then reloads i3, dunst, Alacritty and fish, switches
-VS Code and re-applies Spicetify.
+VS Code to the theme of the same name and re-applies Spicetify. The scheme list
+is read from `desktop/i3/`, so new schemes in `M.desktop_order` show up without
+editing the script.
 
 Add these once:
 
@@ -97,7 +111,7 @@ switches them live.
 ### Spotify
 
 ```sh
-spicetify config current_theme Uni color_scheme unidark
+spicetify config current_theme Uni color_scheme univerydark
 spicetify apply
 ```
 

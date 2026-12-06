@@ -58,7 +58,7 @@ if command -v node >/dev/null 2>&1; then
 fi
 
 # Terminal themes
-for scheme in unilight unidark univerylight univerydark; do
+for scheme in unilight unidark univerylight univerydark uniblue unisand unipink unigreenlight unigreendark; do
     for path in \
         "terminals/alacritty/$scheme.toml" \
         "terminals/kitty/$scheme.conf" \
@@ -92,8 +92,10 @@ for dir in chrome/*/; do
     done
 done
 
-# Linux desktop themes
-for scheme in unilight unidark univerylight univerydark; do
+# Linux desktop themes (the VS Code set)
+desktop_schemes="univerylight unilight unisand unipink unigreenlight univerydark uniblue unigreendark"
+test "$(ls desktop/i3 | wc -l)" -eq 8 || { echo "unexpected desktop/i3 files"; exit 1; }
+for scheme in $desktop_schemes; do
     for path in \
         "desktop/i3/$scheme.conf" \
         "desktop/rofi/$scheme.rasi" \
@@ -108,7 +110,15 @@ for scheme in unilight unidark univerylight univerydark; do
     grep -q "^\[$scheme\]" desktop/spicetify/Uni/color.ini || { echo "missing Spicetify scheme $scheme"; exit 1; }
 done
 test -f desktop/spicetify/Uni/user.css
+if grep -rqE '#[0-9a-fA-F]{8}\b' desktop/i3 desktop/rofi desktop/dunst desktop/spicetify; then
+    echo "translucent colour in an i3/rofi/dunst/Spicetify file"; exit 1
+fi
 bash -n desktop/uni-theme
+test "$(desktop/uni-theme list | wc -l)" -eq 8
+for alias in light very-light sand pink green-light dark blue green-dark; do
+    desktop/uni-theme list | grep -q "^$(desktop/uni-theme --resolve "$alias") " || { echo "uni-theme: $alias does not resolve"; exit 1; }
+done
+desktop/uni-theme list | grep -q "^univerydark *Uni Dark$" || { echo "uni-theme: Uni Dark label"; exit 1; }
 if command -v fish >/dev/null 2>&1; then
     for f in desktop/fish/*.fish; do fish -n "$f"; done
 fi

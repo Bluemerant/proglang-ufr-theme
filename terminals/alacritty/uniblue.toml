@@ -1,0 +1,33 @@
+# Uni Blue — Alacritty
+
+[colors.primary]
+background = "#00002e"
+foreground = "#D7D8EC"
+
+[colors.cursor]
+text = "#00002e"
+cursor = "#D7D8EC"
+
+[colors.selection]
+text = "#000000"
+background = "#00a082"
+
+[colors.normal]
+black = "#00002e"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#ffe863"
+blue = "#344A9A"
+magenta = "#f5c2ed"
+cyan = "#40c4ff"
+white = "#D7D8EC"
+
+[colors.bright]
+black = "#5D6BAD"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#fff1a1"
+blue = "#AFB1D8"
+magenta = "#f5c2ed"
+cyan = "#40c4ff"
+white = "#ffffff"
