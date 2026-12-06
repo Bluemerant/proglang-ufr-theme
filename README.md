@@ -301,7 +301,7 @@ the Neovim palette, so both stay in sync:
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension proglang-ufr-theme-0.7.0.vsix
+code --install-extension proglang-ufr-theme-0.7.2.vsix
 ```
 
 Regenerate the theme JSON with:

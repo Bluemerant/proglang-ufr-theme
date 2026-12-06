@@ -2,7 +2,7 @@
 	"name": "proglang-ufr-theme",
 	"displayName": "ProgLang UFR Theme",
 	"description": "Uni Freiburg colourschemes for VS Code: Uni Light, Uni Very Light, Uni Dark, Uni Blue, Uni Sand, Uni Pink, Uni Green Light and Uni Green Dark.",
-	"version": "0.7.0",
+	"version": "0.7.2",
 	"publisher": "Bluemerant",
 	"license": "MIT",
 	"engines": {
