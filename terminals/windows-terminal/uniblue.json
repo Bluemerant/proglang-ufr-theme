@@ -1,0 +1,24 @@
+{
+  "background": "#00002e",
+  "black": "#00002e",
+  "blue": "#344A9A",
+  "brightBlack": "#5D6BAD",
+  "brightBlue": "#AFB1D8",
+  "brightCyan": "#40c4ff",
+  "brightGreen": "#00a082",
+  "brightPurple": "#f5c2ed",
+  "brightRed": "#ff5252",
+  "brightWhite": "#ffffff",
+  "brightYellow": "#fff1a1",
+  "cursorColor": "#D7D8EC",
+  "cyan": "#40c4ff",
+  "foreground": "#D7D8EC",
+  "green": "#00a082",
+  "name": "Uni Blue",
+  "purple": "#f5c2ed",
+  "red": "#ff5252",
+  "selectionBackground": "#00a082",
+  "white": "#D7D8EC",
+  "yellow": "#ffe863"
+}
+

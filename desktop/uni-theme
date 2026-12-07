@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# uni-theme: switch a Linux desktop between the four proglang-ufr-theme schemes.
+# uni-theme: switch a Linux desktop between the proglang-ufr-theme schemes.
 #
-#   uni-theme unilight | unidark | univerylight | univerydark
-#             (aliases: light | dark | very-light | very-dark)
+#   uni-theme <scheme>    see `uni-theme list`; short names work too:
+#                         light, very-light, sand, pink, green-light,
+#                         dark, blue, green-dark
 #   uni-theme install     one-time links (GTK, Spicetify, dunst, fish)
 #   uni-theme current | list
 #
@@ -23,27 +24,24 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 STATE="${XDG_CONFIG_HOME:-$HOME/.config}/proglang-ufr-theme"
 CUR="$STATE/current"
-SCHEMES="unilight unidark univerylight univerydark"
+# The schemes are whatever scripts/generate-desktop.lua wrote: one i3 file
+# each, whose header gives the name (= the VS Code theme label) and mode.
+SCHEMES="$(for f in "$REPO"/desktop/i3/*.conf; do basename "$f" .conf; done | xargs)"
 
 usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
 
-label() {
-    case "$1" in
-        unilight) echo "Uni Light" ;;
-        unidark) echo "Uni Dark" ;;
-        univerylight) echo "Uni Very Light" ;;
-        univerydark) echo "Uni Very Dark" ;;
-    esac
-}
+label() { sed -n '1s/^# \(.*\) — i3 .*/\1/p' "$REPO/desktop/i3/$1.conf"; }
+mode() { sed -n 's/^# background: //p' "$REPO/desktop/i3/$1.conf"; }
 
 resolve() {
-    case "$1" in
-        light) echo unilight ;;
-        dark) echo unidark ;;
-        very-light) echo univerylight ;;
-        very-dark) echo univerydark ;;
-        *) echo "$1" ;;
+    local s="${1,,}"
+    s="${s//[- ]/}"
+    s="${s#uni}"
+    case "$s" in
+        dark | verydark) s=verydark ;; # Uni Dark is the black one, as in VS Code
+        green) s=greendark ;;
     esac
+    echo "uni$s"
 }
 
 current() { cat "$STATE/scheme" 2>/dev/null || echo "none"; }
@@ -54,6 +52,8 @@ install() {
     for s in $SCHEMES; do
         ln -sfn "$REPO/desktop/gtk/$s" "$HOME/.themes/$s"
     done
+    # drop links to schemes that no longer exist
+    find "$HOME/.themes" -maxdepth 1 -type l -lname "$REPO/desktop/gtk/*" ! -exec test -e {} \; -delete
     echo "GTK themes linked into ~/.themes"
 
     if [ -d "$conf/spicetify" ] || command -v spicetify >/dev/null; then
@@ -98,7 +98,7 @@ apply() {
     local s="$1" name dark
     case " $SCHEMES " in *" $s "*) ;; *) echo "unknown scheme: $s (choose: $SCHEMES)"; exit 1 ;; esac
     name="$(label "$s")"
-    case "$s" in *dark) dark=1 ;; *) dark=0 ;; esac
+    [ "$(mode "$s")" = dark ] && dark=1 || dark=0
     echo "→ $name"
 
     mkdir -p "$CUR"
@@ -168,7 +168,10 @@ apply() {
 case "${1:-}" in
     install) install ;;
     current) current ;;
-    list) for s in $SCHEMES; do printf '%-13s %s\n' "$s" "$(label "$s")"; done ;;
+    --resolve) resolve "${2:-}" ;;
+    list) for m in light dark; do for s in $SCHEMES; do
+        [ "$(mode "$s")" = "$m" ] && printf '%-14s %s\n' "$s" "$(label "$s")"
+    done; done ;;
     "" | -h | --help) usage ;;
     *) apply "$(resolve "$1")" ;;
 esac

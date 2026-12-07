@@ -1,0 +1,33 @@
+# Uni Green Dark — Alacritty
+
+[colors.primary]
+background = "#001a17"
+foreground = "#daede7"
+
+[colors.cursor]
+text = "#001a17"
+cursor = "#daede7"
+
+[colors.selection]
+text = "#ffffff"
+background = "#625d6d"
+
+[colors.normal]
+black = "#001a17"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#ffe863"
+blue = "#00a082"
+magenta = "#f5c2ed"
+cyan = "#7bc6b4"
+white = "#daede7"
+
+[colors.bright]
+black = "#27b29b"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#fff1a1"
+blue = "#AFB1D8"
+magenta = "#f5c2ed"
+cyan = "#7bc6b4"
+white = "#ffffff"

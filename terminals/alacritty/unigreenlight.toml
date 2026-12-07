@@ -1,0 +1,33 @@
+# Uni Green Light — Alacritty
+
+[colors.primary]
+background = "#daede7"
+foreground = "#000000"
+
+[colors.cursor]
+text = "#daede7"
+cursor = "#000000"
+
+[colors.selection]
+text = "#00004a"
+background = "#afdace"
+
+[colors.normal]
+black = "#000000"
+red = "#b52731"
+green = "#00a082"
+yellow = "#8f6b30"
+blue = "#00a082"
+magenta = "#8f6b30"
+cyan = "#344A9A"
+white = "#00a082"
+
+[colors.bright]
+black = "#344A9A"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#ff8e00"
+blue = "#344A9A"
+magenta = "#9d00ec"
+cyan = "#40c4ff"
+white = "#ffffff"

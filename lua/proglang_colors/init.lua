@@ -402,6 +402,54 @@ M.themes = {
 }
 M.order = { "unilight", "unidark", "univerylight", "univerydark" }
 
+-- Display names, matching the VS Code theme labels (scripts/generate-vscode.lua
+-- exposes univerydark as "Uni Dark"; unidark has no VS Code theme).
+M.labels = {
+    unilight = "Uni Light",
+    univerylight = "Uni Very Light",
+    unisand = "Uni Sand",
+    unipink = "Uni Pink",
+    unigreenlight = "Uni Green Light",
+    univerydark = "Uni Dark",
+    uniblue = "Uni Blue",
+    unigreendark = "Uni Green Dark",
+    unidark = "Uni Dunkelblau",
+}
+
+-- The schemes generated for the Linux desktop (scripts/generate-desktop.lua):
+-- the same set as the VS Code themes, so `uni-theme` can switch both.
+M.desktop_order = {
+    "univerylight",
+    "unilight",
+    "unisand",
+    "unipink",
+    "unigreenlight",
+    "univerydark",
+    "uniblue",
+    "unigreendark",
+}
+
+-- A copy of theme t with translucent values (#rrggbbaa, as in unigreendark)
+-- mixed onto its background, for apps that only take #rrggbb (terminals, i3,
+-- rofi, dunst, Spicetify).
+function M.solid(t)
+    local base = { tonumber(t.bg:sub(2, 3), 16), tonumber(t.bg:sub(4, 5), 16), tonumber(t.bg:sub(6, 7), 16) }
+    local out = {}
+    for k, v in pairs(t) do
+        if type(v) == "string" and v:match("^#%x%x%x%x%x%x%x%x$") then
+            local a = tonumber(v:sub(8, 9), 16) / 255
+            local mixed = "#"
+            for i = 1, 3 do
+                local c = tonumber(v:sub(2 * i, 2 * i + 1), 16)
+                mixed = mixed .. string.format("%02x", math.floor(c * a + base[i] * (1 - a) + 0.5))
+            end
+            v = mixed
+        end
+        out[k] = v
+    end
+    return out
+end
+
 function M.names()
     return vim.deepcopy(M.order)
 end

@@ -1,0 +1,24 @@
+{
+  "background": "#001a17",
+  "black": "#001a17",
+  "blue": "#00a082",
+  "brightBlack": "#27b29b",
+  "brightBlue": "#AFB1D8",
+  "brightCyan": "#7bc6b4",
+  "brightGreen": "#00a082",
+  "brightPurple": "#f5c2ed",
+  "brightRed": "#ff5252",
+  "brightWhite": "#ffffff",
+  "brightYellow": "#fff1a1",
+  "cursorColor": "#daede7",
+  "cyan": "#7bc6b4",
+  "foreground": "#daede7",
+  "green": "#00a082",
+  "name": "Uni Green Dark",
+  "purple": "#f5c2ed",
+  "red": "#ff5252",
+  "selectionBackground": "#625d6d",
+  "white": "#daede7",
+  "yellow": "#ffe863"
+}
+

@@ -1,4 +1,4 @@
--- Uni Dark — WezTerm
+-- Uni Dunkelblau — WezTerm
 return {
     foreground = "#D7D8EC",
     background = "#00004a",

@@ -1,0 +1,24 @@
+{
+  "background": "#ffffff",
+  "black": "#000000",
+  "blue": "#344A9A",
+  "brightBlack": "#344A9A",
+  "brightBlue": "#344A9A",
+  "brightCyan": "#40c4ff",
+  "brightGreen": "#00a082",
+  "brightPurple": "#9d00ec",
+  "brightRed": "#ff5252",
+  "brightWhite": "#ffffff",
+  "brightYellow": "#ff8e00",
+  "cursorColor": "#000000",
+  "cyan": "#344A9A",
+  "foreground": "#000000",
+  "green": "#00a082",
+  "name": "Uni Pink",
+  "purple": "#8f6b30",
+  "red": "#b52731",
+  "selectionBackground": "#f5c2ed",
+  "white": "#5D6BAD",
+  "yellow": "#8f6b30"
+}
+

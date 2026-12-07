@@ -9,12 +9,16 @@ local p = colors.palette
 local out = (arg and arg[1]) or "terminals"
 vim.fn.mkdir(out, "p")
 
-local labels = {
-    unilight = "Uni Light",
-    unidark = "Uni Dark",
-    univerylight = "Uni Very Light",
-    univerydark = "Uni Very Dark",
-}
+local labels = colors.labels
+
+-- The editor schemes plus the desktop ones (uni-theme links the terminal
+-- files of the active desktop scheme).
+local names = colors.names()
+for _, name in ipairs(colors.desktop_order) do
+    if not vim.tbl_contains(names, name) then
+        names[#names + 1] = name
+    end
+end
 
 local function hex_to_rgb(hex)
     hex = hex:gsub("#", "")
@@ -365,8 +369,8 @@ PROMPT='
 RPROMPT='%F{6}%D{%H:%M}%f'
 ]]
 
-for _, name in ipairs(colors.names()) do
-    local t = colors.get(name)
+for _, name in ipairs(names) do
+    local t = colors.solid(colors.get(name))
     local label = labels[name] or name
     local a = ansi(t)
 

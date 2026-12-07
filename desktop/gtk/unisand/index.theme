@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=unisand
+Comment=Uni Sand, University of Freiburg colours (proglang-ufr-theme)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=unisand

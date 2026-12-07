@@ -1,0 +1,33 @@
+# Uni Pink — Alacritty
+
+[colors.primary]
+background = "#ffffff"
+foreground = "#000000"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#000000"
+
+[colors.selection]
+text = "#000000"
+background = "#f5c2ed"
+
+[colors.normal]
+black = "#000000"
+red = "#b52731"
+green = "#00a082"
+yellow = "#8f6b30"
+blue = "#344A9A"
+magenta = "#8f6b30"
+cyan = "#344A9A"
+white = "#5D6BAD"
+
+[colors.bright]
+black = "#344A9A"
+red = "#ff5252"
+green = "#00a082"
+yellow = "#ff8e00"
+blue = "#344A9A"
+magenta = "#9d00ec"
+cyan = "#40c4ff"
+white = "#ffffff"
