@@ -324,14 +324,30 @@ publish to any Marketplace.
 To build a release artifact:
 
 ```sh
-git tag v0.2.0
-git push origin v0.2.0
+git tag v0.8.1
+git push origin v0.8.1
 ```
 
-Then download `proglang-ufr-theme-0.2.0` from the workflow run’s **Artifacts**
+Then download `proglang-ufr-theme-0.8.1` from the workflow run’s **Artifacts**
 section. The tag must match `vscode/package.json`.
 
 You can also run it manually from **Actions → build-vscode → Run workflow**.
+
+## JetBrains IDEs
+
+`jetbrains/` contains a native JetBrains plugin with eight full UI themes and
+matching editor colour schemes: Uni Light, Uni Very Light, Uni Dark, Uni Blue,
+Uni Sand, Uni Pink, Uni Green Light and Uni Green Dark.
+
+It is **not** a VSIX/VS Code theme; JetBrains uses `.theme.json` UI themes and
+editor scheme XML. Build the installable plugin ZIP with:
+
+```sh
+sh scripts/package-jetbrains.sh
+```
+
+Then install `dist/proglang-ufr-theme-jetbrains-0.1.0.zip` via
+**Settings → Plugins → Install Plugin from Disk**. See `jetbrains/README.md`.
 
 ## Terminal themes
 

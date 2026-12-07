@@ -1,0 +1,22 @@
+<idea-plugin>
+  <id>de.uni-freiburg.proglang.theme</id>
+  <name>ProgLang UFR Theme</name>
+  <version>0.1.0</version>
+  <vendor url="https://github.com/Bluemerant/proglang-ufr-theme">Bluemerant</vendor>
+  <description><![CDATA[
+    Uni Freiburg colourschemes for JetBrains IDEs: Uni Light, Uni Very Light,
+    Uni Dark, Uni Blue, Uni Sand, Uni Pink, Uni Green Light and Uni Green Dark.
+  ]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <idea-version since-build="233"/>
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="proglang-unilight" path="/themes/unilight.theme.json"/>
+    <themeProvider id="proglang-univerylight" path="/themes/univerylight.theme.json"/>
+    <themeProvider id="proglang-unidark" path="/themes/unidark.theme.json"/>
+    <themeProvider id="proglang-uniblue" path="/themes/uniblue.theme.json"/>
+    <themeProvider id="proglang-unisand" path="/themes/unisand.theme.json"/>
+    <themeProvider id="proglang-unipink" path="/themes/unipink.theme.json"/>
+    <themeProvider id="proglang-unigreenlight" path="/themes/unigreenlight.theme.json"/>
+    <themeProvider id="proglang-unigreendark" path="/themes/unigreendark.theme.json"/>
+  </extensions>
+</idea-plugin>

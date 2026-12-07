@@ -60,6 +60,28 @@ if command -v node >/dev/null 2>&1; then
     node --check vscode/extension.js
 fi
 
+# JetBrains themes
+python3 - <<'PY'
+import glob
+import json
+import xml.etree.ElementTree as ET
+
+themes = sorted(glob.glob("jetbrains/src/main/resources/themes/*.theme.json"))
+schemes = sorted(glob.glob("jetbrains/src/main/resources/colors/*.xml"))
+assert len(themes) == 8, themes
+assert len(schemes) == 8, schemes
+for path in themes:
+    theme = json.load(open(path))
+    assert theme.get("name") and theme.get("editorScheme"), path
+    assert theme.get("colors") and theme.get("ui"), path
+for path in schemes:
+    scheme = ET.parse(path).getroot()
+    assert scheme.get("name"), path
+    assert scheme.find("colors") is not None, path
+    assert scheme.find("attributes") is not None, path
+assert "themeProvider" in open("jetbrains/src/main/resources/META-INF/plugin.xml").read()
+PY
+
 # Terminal themes
 for scheme in unilight unidark univerylight univerydark uniblue unisand unipink unigreenlight unigreendark; do
     for path in \

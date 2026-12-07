@@ -30,6 +30,11 @@ jobs:
           ./scripts/generate-vscode.sh
           git diff --exit-code -- vscode/themes
 
+      - name: JetBrains themes in sync
+        run: |
+          python3 scripts/generate-jetbrains.py
+          git diff --exit-code -- jetbrains/src/main/resources
+
       - name: Terminal themes in sync
         run: |
           ./scripts/generate-terminals.sh
