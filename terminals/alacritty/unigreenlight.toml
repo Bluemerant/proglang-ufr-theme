@@ -15,10 +15,10 @@ background = "#afdace"
 [colors.normal]
 black = "#000000"
 red = "#b52731"
-green = "#00a082"
-yellow = "#8f6b30"
+green = "#005f4d"
+yellow = "#7a5a28"
 blue = "#00a082"
-magenta = "#8f6b30"
+magenta = "#7a5a28"
 cyan = "#344A9A"
 white = "#00a082"
 

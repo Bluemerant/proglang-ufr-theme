@@ -34,7 +34,8 @@ label() { sed -n '1s/^# \(.*\) — i3 .*/\1/p' "$REPO/desktop/i3/$1.conf"; }
 mode() { sed -n 's/^# background: //p' "$REPO/desktop/i3/$1.conf"; }
 
 resolve() {
-    local s="${1,,}"
+    local s
+    s="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
     s="${s//[- ]/}"
     s="${s#uni}"
     case "$s" in

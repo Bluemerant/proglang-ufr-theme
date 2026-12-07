@@ -80,10 +80,10 @@ button.suggested-action, button.default, button.suggested-action:hover {
     border-color: #344A9A;
 }
 button.destructive-action, button.destructive-action:hover {
-    background-color: #b52731;
+    background-color: #a51f29;
     background-image: none;
     color: #ffffff;
-    border-color: #b52731;
+    border-color: #a51f29;
 }
 menubar, menu, .menu, .context-menu, popover, popover.background, .popover {
     background-color: #fbe7f8;

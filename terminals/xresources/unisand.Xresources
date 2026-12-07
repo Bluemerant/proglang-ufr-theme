@@ -8,13 +8,13 @@
 
 *.color0: #00004a
 *.color1: #b52731
-*.color2: #00a082
-*.color3: #8f6b30
+*.color2: #005f4d
+*.color3: #7a5a28
 *.color4: #344A9A
-*.color5: #8f6b30
+*.color5: #7a5a28
 *.color6: #344A9A
 *.color7: #bca683
-*.color8: #5D6BAD
+*.color8: #344A9A
 *.color9: #ff5252
 *.color10: #00a082
 *.color11: #ff8e00

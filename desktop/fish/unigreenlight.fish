@@ -3,21 +3,21 @@ set --global fish_color_normal 000000
 set --global fish_color_command 344A9A --bold
 set --global fish_color_keyword 00004a
 set --global fish_color_quote 344A9A
-set --global fish_color_redirection 5D6BAD
-set --global fish_color_end 5D6BAD
+set --global fish_color_redirection 344A9A
+set --global fish_color_end 344A9A
 set --global fish_color_error b52731
 set --global fish_color_param 000000
 set --global fish_color_option b52731
 set --global fish_color_comment 344A9A --italics
-set --global fish_color_operator 8f6b30
-set --global fish_color_escape 8f6b30
+set --global fish_color_operator 7a5a28
+set --global fish_color_escape 7a5a28
 set --global fish_color_autosuggestion 5D6BAD
 set --global fish_color_valid_path --underline
-set --global fish_color_cwd 00a082
+set --global fish_color_cwd 005f4d
 set --global fish_color_cwd_root b52731
-set --global fish_color_user 00a082
+set --global fish_color_user 005f4d
 set --global fish_color_host 344A9A
-set --global fish_color_host_remote 8f6b30
+set --global fish_color_host_remote 7a5a28
 set --global fish_color_status b52731
 set --global fish_color_cancel --reverse
 set --global fish_color_selection --background=afdace 00004a --bold

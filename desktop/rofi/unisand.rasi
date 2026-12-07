@@ -12,9 +12,9 @@
     selected-normal-background:  #344A9A;
     selected-normal-foreground:  #ffffff;
     active-background:           #f6f1e3;
-    active-foreground:           #5D6BAD;
+    active-foreground:           #344A9A;
     alternate-active-background: #f6f1e3;
-    alternate-active-foreground: #5D6BAD;
+    alternate-active-foreground: #344A9A;
     selected-active-background:  #344A9A;
     selected-active-foreground:  #ffffff;
     urgent-background:           #f6f1e3;
@@ -26,5 +26,5 @@
 }
 window { background-color: #f6f1e3; border-color: #344A9A; }
 inputbar, entry, textbox-prompt-colon, case-indicator { text-color: #00004a; }
-prompt { text-color: #5D6BAD; }
+prompt { text-color: #344A9A; }
 entry { placeholder-color: #bca683; }

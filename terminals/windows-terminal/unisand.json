@@ -2,7 +2,7 @@
   "background": "#f6f1e3",
   "black": "#00004a",
   "blue": "#344A9A",
-  "brightBlack": "#5D6BAD",
+  "brightBlack": "#344A9A",
   "brightBlue": "#344A9A",
   "brightCyan": "#40c4ff",
   "brightGreen": "#00a082",
@@ -13,12 +13,12 @@
   "cursorColor": "#00004a",
   "cyan": "#344A9A",
   "foreground": "#00004a",
-  "green": "#00a082",
+  "green": "#005f4d",
   "name": "Uni Sand",
-  "purple": "#8f6b30",
+  "purple": "#7a5a28",
   "red": "#b52731",
   "selectionBackground": "#e9e1d6",
   "white": "#bca683",
-  "yellow": "#8f6b30"
+  "yellow": "#7a5a28"
 }
 

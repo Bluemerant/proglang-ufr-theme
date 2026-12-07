@@ -14,11 +14,11 @@ background = "#f5c2ed"
 
 [colors.normal]
 black = "#000000"
-red = "#b52731"
-green = "#00a082"
-yellow = "#8f6b30"
+red = "#a51f29"
+green = "#005f4d"
+yellow = "#344A9A"
 blue = "#344A9A"
-magenta = "#8f6b30"
+magenta = "#344A9A"
 cyan = "#344A9A"
 white = "#5D6BAD"
 

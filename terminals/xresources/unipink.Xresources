@@ -7,11 +7,11 @@
 *.colorUL: #000000
 
 *.color0: #000000
-*.color1: #b52731
-*.color2: #00a082
-*.color3: #8f6b30
+*.color1: #a51f29
+*.color2: #005f4d
+*.color3: #344A9A
 *.color4: #344A9A
-*.color5: #8f6b30
+*.color5: #344A9A
 *.color6: #344A9A
 *.color7: #5D6BAD
 *.color8: #344A9A

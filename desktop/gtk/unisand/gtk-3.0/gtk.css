@@ -109,7 +109,7 @@ tooltip * {
 treeview.view header button, column-header button {
     background-color: #f6f1e3;
     background-image: none;
-    color: #5D6BAD;
+    color: #344A9A;
     border-color: #bca683;
 }
 notebook > header, notebook > header.top, notebook > header.bottom {
@@ -126,7 +126,7 @@ scrollbar slider {
     background-color: #bca683;
 }
 scrollbar slider:hover {
-    background-color: #5D6BAD;
+    background-color: #344A9A;
 }
 progressbar progress, scale highlight, levelbar block.filled {
     background-color: #344A9A;

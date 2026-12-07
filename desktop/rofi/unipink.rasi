@@ -18,10 +18,10 @@
     selected-active-background:  #f5c2ed;
     selected-active-foreground:  #000000;
     urgent-background:           #ffffff;
-    urgent-foreground:           #b52731;
+    urgent-foreground:           #a51f29;
     alternate-urgent-background: #ffffff;
-    alternate-urgent-foreground: #b52731;
-    selected-urgent-background:  #b52731;
+    alternate-urgent-foreground: #a51f29;
+    selected-urgent-background:  #a51f29;
     selected-urgent-foreground:  #ffffff;
 }
 window { background-color: #ffffff; border-color: #344A9A; }

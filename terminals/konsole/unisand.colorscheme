@@ -11,7 +11,7 @@ Color=246,241,227
 Color=0,0,74
 
 [ForegroundFaint]
-Color=93,107,173
+Color=52,74,154
 
 [ForegroundIntense]
 Color=0,0,74
@@ -20,7 +20,7 @@ Color=0,0,74
 Color=0,0,74
 
 [Color0Intense]
-Color=93,107,173
+Color=52,74,154
 
 [Color1]
 Color=181,39,49
@@ -29,13 +29,13 @@ Color=181,39,49
 Color=255,82,82
 
 [Color2]
-Color=0,160,130
+Color=0,95,77
 
 [Color2Intense]
 Color=0,160,130
 
 [Color3]
-Color=143,107,48
+Color=122,90,40
 
 [Color3Intense]
 Color=255,142,0
@@ -47,7 +47,7 @@ Color=52,74,154
 Color=52,74,154
 
 [Color5]
-Color=143,107,48
+Color=122,90,40
 
 [Color5Intense]
 Color=157,0,236

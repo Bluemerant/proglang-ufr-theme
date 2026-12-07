@@ -13,12 +13,12 @@
   "cursorColor": "#000000",
   "cyan": "#344A9A",
   "foreground": "#000000",
-  "green": "#00a082",
+  "green": "#005f4d",
   "name": "Uni Pink",
-  "purple": "#8f6b30",
-  "red": "#b52731",
+  "purple": "#344A9A",
+  "red": "#a51f29",
   "selectionBackground": "#f5c2ed",
   "white": "#5D6BAD",
-  "yellow": "#8f6b30"
+  "yellow": "#344A9A"
 }
 
