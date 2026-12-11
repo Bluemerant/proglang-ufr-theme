@@ -25,12 +25,12 @@ Build the VSIX:
 sh scripts/package-visualstudio.sh
 ```
 
-Then either double-click `dist/proglang-ufr-theme-visualstudio-0.1.0.vsix` or use
+Then either double-click `dist/proglang-ufr-theme-visualstudio-0.1.1.vsix` or use
 **Extensions → Manage Extensions → Install from VSIX…** in Visual Studio.
 Restart the IDE and choose a theme under **Tools → Theme**.
 
-The package supports Visual Studio 2022 (17.0 and later, x64 and Arm64) and
-Visual Studio 2026.
+The package supports Visual Studio 2022 (17.0 and later, x64; 17.4 and later,
+Arm64) and Visual Studio 2026.
 
 ## Regenerate
 
@@ -49,6 +49,40 @@ sh scripts/generate-visualstudio.sh
 
 This needs the .NET SDK and network access to clone the converter. The generated
 `pkgdef/` files are committed, so packaging the VSIX does not need either.
+
+## Publish to the Visual Studio Marketplace
+
+The VSIX is ready to upload. The manifest uses publisher `Bluemerant` and
+extension id `Bluemerant.ProgLangUFRTheme`; `vs-publish.json` describes the
+Marketplace listing.
+
+1. Create a publisher at
+   <https://marketplace.visualstudio.com/manage/publishers>. Its publisher id
+   must match `publisher` in `vs-publish.json` and `Publisher` in the VSIX
+   manifest (`Bluemerant`).
+2. Open <https://marketplace.visualstudio.com/manage>, select **New extension →
+   Visual Studio**, and upload
+   `dist/proglang-ufr-theme-visualstudio-0.1.1.vsix`.
+3. Use `proglang-ufr-theme` as the internal name, fill in the display name and
+   overview, select the **Theme** category and **Free** pricing, then choose
+   **Save & Upload**.
+4. Choose **Make Public** when you are ready to list it.
+
+For command-line publishing on Windows with the Visual Studio SDK:
+
+```powershell
+& "${env:VSINSTALLDIR}VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe" `
+  publish `
+  -payload "dist\proglang-ufr-theme-visualstudio-0.1.1.vsix" `
+  -publishManifest "visualstudio\vs-publish.json" `
+  -personalAccessToken "<PAT>"
+```
+
+`VsixPublisher.exe` also supports `-oidc` for GitHub Actions trusted publishing.
+
+If you publish under a different publisher id, update `PUBLISHER` and `VSIX_ID`
+in `scripts/package-visualstudio.py`, rebuild the VSIX, and update
+`visualstudio/vs-publish.json` to match.
 
 ## Files
 

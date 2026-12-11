@@ -61,7 +61,12 @@ def vsix_manifest(version: str, pkgdefs: list[str]) -> str:
     <Tags>theme, color theme, colourscheme, university, freiburg, uni</Tags>
   </Metadata>
   <Installation>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="{VS_RANGE}" />
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="{VS_RANGE}">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.4,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
   </Installation>
   <Prerequisites>
     <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />

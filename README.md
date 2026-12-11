@@ -358,7 +358,7 @@ Build the installable VSIX with:
 sh scripts/package-visualstudio.sh
 ```
 
-Then install `dist/proglang-ufr-theme-visualstudio-0.1.0.vsix` by double-clicking
+Then install `dist/proglang-ufr-theme-visualstudio-0.1.1.vsix` by double-clicking
 it, or via **Extensions → Manage Extensions → Install from VSIX…**. Restart
 Visual Studio and choose the theme under **Tools → Theme**.
 
@@ -380,6 +380,10 @@ See `visualstudio/README.md` for details.
 `visualstudio-v*` tags and on manual runs, writes a SHA-256 checksum, and
 uploads both as a workflow artifact. The tag must match
 `visualstudio/version`.
+
+The VSIX is marketplace-ready. `visualstudio/vs-publish.json` contains the
+listing metadata; see `visualstudio/README.md` for the upload steps. The
+publisher id in that file and in the VSIX manifest is currently `Bluemerant`.
 
 ## JetBrains IDEs
 

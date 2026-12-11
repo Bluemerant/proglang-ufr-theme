@@ -205,6 +205,19 @@ def validate_vsix(path: Path, pkgdefs: dict[str, bytes]) -> None:
         if assets != set(pkgdefs):
             fail(f"{path.name}: manifest assets do not match the pkgdefs")
 
+        targets = manifest.findall(
+            "vsix:Installation/vsix:InstallationTarget", namespace
+        )
+        architectures = {
+            architecture.text
+            for target in targets
+            for architecture in target.findall(
+                "vsix:ProductArchitecture", namespace
+            )
+        }
+        if not {"amd64", "arm64"} <= architectures:
+            fail(f"{path.name}: manifest is missing product architectures")
+
         catalog = json.loads(archive.read("catalog.json"))
         packages = {package.get("type"): package for package in catalog.get("packages", [])}
         if "Component" not in packages or "Vsix" not in packages:
