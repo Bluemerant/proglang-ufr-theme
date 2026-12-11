@@ -17,5 +17,6 @@ in
   kitty = themeFiles ../terminals/kitty "conf";
   neovim = themeFiles ../colors "lua";
   opencode = themeFiles ../opencode/themes "json";
+  tmux = themeFiles ../tmux "conf";
   zsh = ../terminals/oh-my-zsh/proglang.zsh-theme;
 }

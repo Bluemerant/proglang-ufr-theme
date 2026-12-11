@@ -3,8 +3,9 @@
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
 Uni Freiburg colourschemes for Neovim, VS Code, Visual Studio, Chrome, terminals,
-OpenCode and the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify, Firefox,
-Thunderbird), plus an optional full-screen dashboard with a progλang logo.
+tmux, OpenCode and the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify,
+Firefox, Thunderbird), plus an optional full-screen dashboard with a progλang
+logo.
 
 The repo ships three independent modules:
 
@@ -411,6 +412,23 @@ iTerm2, Windows Terminal, Xresources and Konsole, plus an oh-my-zsh prompt. See
 scripts/generate-terminals.sh
 ```
 
+## tmux
+
+`tmux/` contains status-bar themes for all Uni schemes, generated from the same
+palette. Source the matching file from `~/.tmux.conf`:
+
+```tmux
+source-file ~/path/to/proglang-ufr-theme/tmux/unidark.conf
+```
+
+On Linux, `uni-theme` links the active scheme to
+`~/.config/proglang-ufr-theme/current/tmux.conf` and reloads a running tmux
+server. See `tmux/README.md` for the full scheme list. Regenerate with:
+
+```sh
+scripts/generate-tmux.sh
+```
+
 ## OpenCode
 
 `opencode/themes/` contains the four OpenCode TUI themes. Copy them to
@@ -486,12 +504,13 @@ profile's extension list. With `proglang-theme.overlays.default` in
 `nixpkgs.overlays`, the same packages are available as
 `pkgs.proglang-ufr-theme.neovim` and `pkgs.proglang-ufr-theme.vscode`.
 The `themePaths` output exposes the existing files by app and variant, for
-example `proglang-theme.themePaths.kitty.unilight` or
+example `proglang-theme.themePaths.kitty.unilight`,
+`proglang-theme.themePaths.tmux.unidark` or
 `proglang-theme.themePaths.zsh` for the prompt.
 
 If you use Home Manager, pass the input to your home configuration and import
 `homeManagerModules.default` or any individual module (`ghostty`, `kitty`,
-`zsh`, `opencode`, `neovim`). Each integration is off by default:
+`tmux`, `zsh`, `opencode`, `neovim`). Each integration is off by default:
 
 ```nix
 {
@@ -500,6 +519,7 @@ If you use Home Manager, pass the input to your home configuration and import
   proglang-ufr-theme = {
     ghostty = { enable = true; variant = "univerydark"; };
     kitty.enable = true;
+    tmux.enable = true;
     zsh.enable = true;
     opencode.enable = true;
     neovim = { enable = true; variant = "unilight"; };
@@ -507,15 +527,16 @@ If you use Home Manager, pass the input to your home configuration and import
 }
 ```
 
-Ghostty and Kitty link all four themes into your XDG config directory.
+Ghostty, Kitty and tmux link all four themes into your XDG config directory.
 Their Home Manager program modules select `unidark` by default. Set
 `variant = null` to choose in your own config, for example `theme = unidark`
-in Ghostty or `include proglang/unidark.conf` in Kitty. Zsh sources the
-existing prompt through `programs.zsh.initContent` when you manage Zsh with
-Home Manager. OpenCode exposes all themes in `/theme` by default, with an
-optional `variants` list to limit the choices. Neovim adds the plugin to
-`programs.neovim.plugins` and activates a colourscheme only if you set
-`variant`. Manage the applications themselves as usual.
+in Ghostty, `include proglang/unidark.conf` in Kitty, or your own `source-file`
+line for tmux. Zsh sources the existing prompt through
+`programs.zsh.initContent` when you manage Zsh with Home Manager. OpenCode
+exposes all themes in `/theme` by default, with an optional `variants` list to
+limit the choices. Neovim adds the plugin to `programs.neovim.plugins` and
+activates a colourscheme only if you set `variant`. Manage the applications
+themselves as usual.
 
 ## Development
 

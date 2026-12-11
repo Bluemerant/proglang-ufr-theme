@@ -17,6 +17,7 @@
 #   rofi      @theme "~/.config/proglang-ufr-theme/current/rofi.rasi"
 #   alacritty [general] import = ["~/.config/proglang-ufr-theme/current/alacritty.toml"]
 #   kitty     include ~/.config/proglang-ufr-theme/current/kitty.conf
+#   tmux      source-file ~/.config/proglang-ufr-theme/current/tmux.conf
 #   Firefox / Thunderbird userChrome.css:
 #             @import url("file:///home/YOU/.config/proglang-ufr-theme/current/firefox.css");
 set -uo pipefail
@@ -111,6 +112,7 @@ apply() {
     ln -sfn "$REPO/desktop/thunderbird/$s.css" "$CUR/thunderbird.css"
     ln -sfn "$REPO/terminals/alacritty/$s.toml" "$CUR/alacritty.toml"
     ln -sfn "$REPO/terminals/kitty/$s.conf" "$CUR/kitty.conf"
+    ln -sfn "$REPO/tmux/$s.conf" "$CUR/tmux.conf"
     echo "$s" >"$STATE/scheme"
 
     # i3 cannot use variables defined in an included file, so the bar block is
@@ -148,6 +150,9 @@ apply() {
         xsetroot -solid "$(awk '$2 == "$uni_desktop" { print $3 }' "$REPO/desktop/i3/$s.conf")" && echo "  desktop background"
     fi
     [ -f "$HOME/.config/alacritty/alacritty.toml" ] && touch "$HOME/.config/alacritty/alacritty.toml" && echo "  alacritty"
+    if command -v tmux >/dev/null && tmux info >/dev/null 2>&1; then
+        tmux source-file "$CUR/tmux.conf" && echo "  tmux"
+    fi
     command -v dunstctl >/dev/null && dunstctl reload 2>/dev/null && echo "  dunst"
     command -v fish >/dev/null && fish -c "set -U uni_theme $s" && echo "  fish"
 

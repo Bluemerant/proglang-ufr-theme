@@ -38,6 +38,11 @@ jobs:
       - name: Visual Studio themes
         run: python3 scripts/check-visualstudio.py
 
+      - name: tmux themes in sync
+        run: |
+          ./scripts/generate-tmux.sh
+          git diff --exit-code -- tmux
+
       - name: Terminal themes in sync
         run: |
           ./scripts/generate-terminals.sh

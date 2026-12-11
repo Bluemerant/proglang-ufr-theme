@@ -85,6 +85,28 @@ PY
 # Visual Studio themes
 python3 scripts/check-visualstudio.py
 
+# tmux themes
+if command -v tmux >/dev/null 2>&1; then
+    tmux_socket="proglang-tmux-test-$$"
+    tmux_cleanup() {
+        tmux -L "$tmux_socket" kill-server 2>/dev/null || true
+    }
+    trap tmux_cleanup EXIT
+    for theme in tmux/*.conf; do
+        if ! tmux_output=$(tmux -L "$tmux_socket" -f "$theme" new-session -d 2>&1); then
+            echo "tmux failed to load $theme: $tmux_output" >&2
+            exit 1
+        fi
+        if [ -n "$tmux_output" ]; then
+            echo "tmux reported an error for $theme: $tmux_output" >&2
+            exit 1
+        fi
+        tmux -L "$tmux_socket" kill-server
+    done
+    trap - EXIT
+fi
+python3 scripts/check-tmux.py
+
 # Terminal themes
 for scheme in unilight unidark univerylight univerydark uniblue unisand unipink unigreenlight unigreendark; do
     for path in \
@@ -162,4 +184,4 @@ for f in files:
     assert theme.get("$schema") and theme.get("base") and (theme.get("dark") or theme.get("light")), f
 PY
 
-echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, terminal, desktop and OpenCode themes OK"
+echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, Visual Studio, tmux, terminal, desktop and OpenCode themes OK"

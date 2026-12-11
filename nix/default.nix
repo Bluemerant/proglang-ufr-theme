@@ -25,5 +25,6 @@ in
     zsh = ./home-manager/zsh.nix;
     opencode = ./home-manager/opencode.nix;
     neovim = ./home-manager/neovim.nix;
+    tmux = ./home-manager/tmux.nix;
   };
 }

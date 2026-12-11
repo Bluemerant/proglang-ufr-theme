@@ -49,7 +49,7 @@ uni-theme sand             # or light, very-light, pink, green-light, dark, blue
 `~/.config/proglang-ufr-theme/current/`, so your configs point at fixed paths
 and never need editing again. It also sets the system light/dark preference
 (`gsettings … color-scheme`, so websites on "auto" and browsers on "Device"
-follow) and the GTK theme, then reloads i3, dunst, Alacritty and fish, switches
+follow) and the GTK theme, then reloads i3, dunst, Alacritty, tmux and fish, switches
 VS Code to the theme of the same name and re-applies Spicetify. The scheme list
 is read from `desktop/i3/`, so new schemes in `M.desktop_order` show up without
 editing the script.
@@ -67,6 +67,9 @@ include ~/.config/proglang-ufr-theme/current/i3-bar.conf
 # ~/.config/alacritty/alacritty.toml
 [general]
 import = ["~/.config/proglang-ufr-theme/current/alacritty.toml"]
+
+# ~/.tmux.conf
+source-file ~/.config/proglang-ufr-theme/current/tmux.conf
 ```
 
 ### i3 bar

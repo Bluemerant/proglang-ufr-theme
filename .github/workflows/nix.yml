@@ -17,6 +17,7 @@ on:
       - 'terminals/kitty/**'
       - 'terminals/oh-my-zsh/proglang.zsh-theme'
       - 'opencode/themes/**'
+      - 'tmux/**'
   pull_request:
     paths:
       - '.github/workflows/nix.yml'
@@ -33,6 +34,7 @@ on:
       - 'terminals/kitty/**'
       - 'terminals/oh-my-zsh/proglang.zsh-theme'
       - 'opencode/themes/**'
+      - 'tmux/**'
 
 permissions:
   contents: read
