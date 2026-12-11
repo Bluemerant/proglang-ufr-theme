@@ -92,8 +92,9 @@ if command -v tmux >/dev/null 2>&1; then
         tmux -L "$tmux_socket" kill-server 2>/dev/null || true
     }
     trap tmux_cleanup EXIT
+    TERM="${TERM:-xterm-256color}" tmux -L "$tmux_socket" -f /dev/null new-session -d
     for theme in tmux/*.conf; do
-        if ! tmux_output=$(tmux -L "$tmux_socket" -f "$theme" new-session -d 2>&1); then
+        if ! tmux_output=$(TERM="${TERM:-xterm-256color}" tmux -L "$tmux_socket" source-file "$theme" 2>&1); then
             echo "tmux failed to load $theme: $tmux_output" >&2
             exit 1
         fi
@@ -101,9 +102,9 @@ if command -v tmux >/dev/null 2>&1; then
             echo "tmux reported an error for $theme: $tmux_output" >&2
             exit 1
         fi
-        tmux -L "$tmux_socket" kill-server
     done
     trap - EXIT
+    tmux -L "$tmux_socket" kill-server
 fi
 python3 scripts/check-tmux.py
 
