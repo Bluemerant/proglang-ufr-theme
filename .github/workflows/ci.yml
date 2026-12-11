@@ -35,6 +35,9 @@ jobs:
           python3 scripts/generate-jetbrains.py
           git diff --exit-code -- jetbrains/src/main/resources
 
+      - name: Visual Studio themes
+        run: python3 scripts/check-visualstudio.py
+
       - name: Terminal themes in sync
         run: |
           ./scripts/generate-terminals.sh

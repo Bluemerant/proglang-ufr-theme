@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
-Uni Freiburg colourschemes for Neovim, VS Code, Chrome, terminals, OpenCode and
-the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify, Firefox, Thunderbird),
-plus an optional full-screen dashboard with a progλang logo.
+Uni Freiburg colourschemes for Neovim, VS Code, Visual Studio, Chrome, terminals,
+OpenCode and the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify, Firefox,
+Thunderbird), plus an optional full-screen dashboard with a progλang logo.
 
 The repo ships three independent modules:
 
@@ -332,6 +332,54 @@ Then download `proglang-ufr-theme-0.8.1` from the workflow run’s **Artifacts**
 section. The tag must match `vscode/package.json`.
 
 You can also run it manually from **Actions → build-vscode → Run workflow**.
+
+## Visual Studio
+
+`visualstudio/` contains a native Visual Studio extension (VSIX) with the same
+eight themes:
+
+- Uni Light
+- Uni Very Light
+- Uni Dark
+- Uni Blue
+- Uni Sand
+- Uni Pink
+- Uni Green Light
+- Uni Green Dark
+
+Visual Studio does not load VS Code themes, so these are compiled `.pkgdef`
+themes rather than a repackaged VS Code extension. The themes target Visual
+Studio 2022 (17.0+) and Visual Studio 2026; the latter's semantic `Shell`,
+`ShellInternal` and `Environment` tokens are generated from the same palette.
+
+Build the installable VSIX with:
+
+```sh
+sh scripts/package-visualstudio.sh
+```
+
+Then install `dist/proglang-ufr-theme-visualstudio-0.1.0.vsix` by double-clicking
+it, or via **Extensions → Manage Extensions → Install from VSIX…**. Restart
+Visual Studio and choose the theme under **Tools → Theme**.
+
+Regenerate the `.pkgdef` files after changing the palette or the VS Code themes:
+
+```sh
+sh scripts/generate-visualstudio.sh
+```
+
+This builds Microsoft's pinned
+[Theme Converter](https://github.com/microsoft/theme-converter-for-vs) and uses
+it to convert the VS Code JSON themes. Regeneration needs the .NET SDK; the
+generated `.pkgdef` files are committed, so building the VSIX itself does not.
+See `visualstudio/README.md` for details.
+
+### Building the Visual Studio VSIX
+
+`.github/workflows/build-visualstudio.yml` builds the VSIX on
+`visualstudio-v*` tags and on manual runs, writes a SHA-256 checksum, and
+uploads both as a workflow artifact. The tag must match
+`visualstudio/version`.
 
 ## JetBrains IDEs
 

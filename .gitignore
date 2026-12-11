@@ -1,7 +1,10 @@
 doc/tags
 *.log
 .DS_Store
+__pycache__/
+*.pyc
 *.vsix
 dist/
 jetbrains/build/
+visualstudio/build/
 chrome/*/Cached Theme.pak

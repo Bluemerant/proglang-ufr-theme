@@ -82,6 +82,9 @@ for path in schemes:
 assert "themeProvider" in open("jetbrains/src/main/resources/META-INF/plugin.xml").read()
 PY
 
+# Visual Studio themes
+python3 scripts/check-visualstudio.py
+
 # Terminal themes
 for scheme in unilight unidark univerylight univerydark uniblue unisand unipink unigreenlight unigreendark; do
     for path in \
