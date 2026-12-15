@@ -17,6 +17,7 @@ on:
       - 'terminals/kitty/**'
       - 'terminals/oh-my-zsh/proglang.zsh-theme'
       - 'opencode/themes/**'
+      - 'omp/themes/**'
       - 'tmux/**'
   pull_request:
     paths:
@@ -34,6 +35,7 @@ on:
       - 'terminals/kitty/**'
       - 'terminals/oh-my-zsh/proglang.zsh-theme'
       - 'opencode/themes/**'
+      - 'omp/themes/**'
       - 'tmux/**'
 
 permissions:

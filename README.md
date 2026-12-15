@@ -3,7 +3,7 @@
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
 Uni Freiburg colourschemes for Neovim, VS Code, Visual Studio, Chrome, terminals,
-tmux, OpenCode and the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify,
+tmux, OpenCode, OMP and the Linux desktop (i3, rofi, dunst, fish, GTK, Spotify,
 Firefox, Thunderbird), plus an optional full-screen dashboard with a progλang
 logo.
 
@@ -435,6 +435,34 @@ scripts/generate-tmux.sh
 `~/.config/opencode/themes/` and select one with `/theme` (or the `theme` entry
 in your config). See `opencode/README.md`.
 
+## OMP
+
+`omp/themes/` contains nine [oh-my-pi](https://github.com/can1357/oh-my-pi)
+(OMP) TUI themes generated from the same palette: `unilight`, `unidark`,
+`univerylight`, `univerydark`, `uniblue`, `unisand`, `unipink`,
+`unigreenlight`, and `unigreendark`.
+
+Copy them into OMP's custom themes directory and pick one with `/theme`, or set
+the dark and light slots in `~/.omp/agent/config.yml`:
+
+```sh
+mkdir -p ~/.omp/agent/themes
+cp omp/themes/*.json ~/.omp/agent/themes/
+```
+
+```yaml
+theme:
+  dark: univerydark
+  light: unilight
+```
+
+OMP follows the terminal appearance and switches between the configured dark
+and light slots. See `omp/README.md`. Regenerate with:
+
+```sh
+scripts/generate-omp.sh
+```
+
 ## Chrome
 
 `chrome/` contains eight Chrome themes: Uni Light, Uni Dark, Uni Very Light and
@@ -505,7 +533,8 @@ profile's extension list. With `proglang-theme.overlays.default` in
 `pkgs.proglang-ufr-theme.neovim` and `pkgs.proglang-ufr-theme.vscode`.
 The `themePaths` output exposes the existing files by app and variant, for
 example `proglang-theme.themePaths.kitty.unilight`,
-`proglang-theme.themePaths.tmux.unidark` or
+`proglang-theme.themePaths.tmux.unidark`,
+`proglang-theme.themePaths.omp.unidark` or
 `proglang-theme.themePaths.zsh` for the prompt.
 
 If you use Home Manager, pass the input to your home configuration and import

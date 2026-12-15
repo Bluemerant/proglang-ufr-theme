@@ -53,5 +53,10 @@ jobs:
           ./scripts/generate-desktop.sh
           git diff --exit-code -- desktop
 
+      - name: OMP themes in sync
+        run: |
+          ./scripts/generate-omp.sh
+          git diff --exit-code -- omp/themes
+
       - name: Smoke test
         run: sh scripts/test.sh

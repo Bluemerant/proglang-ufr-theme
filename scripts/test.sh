@@ -185,4 +185,7 @@ for f in files:
     assert theme.get("$schema") and theme.get("base") and (theme.get("dark") or theme.get("light")), f
 PY
 
-echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, Visual Studio, tmux, terminal, desktop and OpenCode themes OK"
+# OMP themes
+python3 scripts/check-omp.py
+
+echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, Visual Studio, tmux, terminal, desktop, OpenCode and OMP themes OK"
