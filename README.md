@@ -414,6 +414,13 @@ steps. Regenerate with:
 scripts/generate-terminals.sh
 ```
 
+Ghostty users can also install the interactive picker:
+
+```sh
+ln -s "$PWD/terminals/ghostty/theme-picker" ~/.local/bin/ghostty-theme
+ghostty-theme
+```
+
 ## tmux
 
 `tmux/` contains status-bar themes for all Uni schemes, generated from the same

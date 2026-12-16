@@ -43,6 +43,31 @@ Copy `ghostty/<scheme>.conf` to `~/.config/ghostty/themes/` and add:
 config-file = ~/.config/ghostty/themes/unidark.conf
 ```
 
+### Theme picker
+
+`ghostty/theme-picker` is an interactive picker for Ghostty's dark/light theme
+slots. It previews the background, foreground and 16 ANSI colours, updates
+`~/.config/ghostty/config`, and keeps a `.bak` of the previous config.
+
+Install it as `ghostty-theme`:
+
+```sh
+ln -s "$PWD/terminals/ghostty/theme-picker" ~/.local/bin/ghostty-theme
+```
+
+Use it:
+
+```sh
+ghostty-theme                       # picker (uses fzf when available)
+ghostty-theme dark proglang-dark    # set just the dark slot
+ghostty-theme light proglang-light  # set just the light slot
+ghostty-theme single "12-bit Rainbow"
+ghostty-theme --list dark
+ghostty-theme --current
+```
+
+Reload Ghostty with **Cmd+Shift+,** after changing a theme.
+
 ## iTerm2
 
 **Preferences → Profiles → Colors → Color Presets → Import**, then choose

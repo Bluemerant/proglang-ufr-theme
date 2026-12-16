@@ -1,0 +1,279 @@
+#!/usr/bin/env bash
+# ghostty-theme — pick a Ghostty theme for the dark/light slots.
+#
+#   ghostty-theme                 interactive picker
+#   ghostty-theme dark <name>     set the dark slot
+#   ghostty-theme light <name>    set the light slot
+#   ghostty-theme single <name>   use one theme always
+#   ghostty-theme --list [dark|light|all]
+#   ghostty-theme --current
+#
+# Uses fzf when available, otherwise a plain select menu. The preview shows the
+# theme's background, foreground and 16 ANSI colours.
+
+set -euo pipefail
+
+SELF=$(readlink -f "$0")
+CONFIG="${GHOSTTY_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config}"
+THEME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes"
+
+if [ ! -f "$CONFIG" ]; then
+    alt="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config.ghostty"
+    [ -f "$alt" ] && CONFIG=$alt
+fi
+mkdir -p "$(dirname "$CONFIG")"
+[ -f "$CONFIG" ] || touch "$CONFIG"
+
+GHOSTTY_BIN="${GHOSTTY_BIN:-}"
+if [ -z "$GHOSTTY_BIN" ]; then
+    if command -v ghostty >/dev/null 2>&1; then
+        GHOSTTY_BIN=$(command -v ghostty)
+    elif [ -x /Applications/Ghostty.app/Contents/MacOS/ghostty ]; then
+        GHOSTTY_BIN=/Applications/Ghostty.app/Contents/MacOS/ghostty
+    else
+        echo "ghostty-theme: cannot find the ghostty binary" >&2
+        exit 1
+    fi
+fi
+
+RESOURCES_DIR=""
+resources_path=$("$GHOSTTY_BIN" +list-themes --plain --path 2>/dev/null \
+    | sed -n 's/.* (resources) \(\/.*\)$/\1/p' | head -1 || true)
+if [ -n "$resources_path" ]; then
+    RESOURCES_DIR=$(dirname "$(dirname "$resources_path")")
+fi
+
+theme_path() {
+    local name=$1
+    if [ -f "$THEME_DIR/$name" ]; then
+        printf '%s\n' "$THEME_DIR/$name"
+    elif [ -n "$RESOURCES_DIR" ] && [ -f "$RESOURCES_DIR/themes/$name" ]; then
+        printf '%s\n' "$RESOURCES_DIR/themes/$name"
+    else
+        return 1
+    fi
+}
+
+list_themes() {
+    local color=${1:-all}
+    "$GHOSTTY_BIN" +list-themes --plain --color="$color" 2>/dev/null \
+        | sed -E 's/ \((user|resources)\)$//' \
+        | grep -v '\.bak-' \
+        | sort -u
+}
+
+trim() {
+    local value=$1
+    value="${value#"${value%%[![:space:]]*}"}"
+    value="${value%"${value##*[![:space:]]}"}"
+    printf '%s' "$value"
+}
+
+read_current() {
+    CURRENT_THEME=$(sed -n 's/^[[:space:]]*theme[[:space:]]*=[[:space:]]*//p' "$CONFIG" | head -1)
+    DARK=""
+    LIGHT=""
+    SINGLE=""
+    local part
+    parts=()
+    IFS=',' read -r -a parts <<<"$CURRENT_THEME" || true
+    for part in "${parts[@]}"; do
+        part=$(trim "$part")
+        case "$part" in
+            dark:*) DARK=${part#dark:} ;;
+            light:*) LIGHT=${part#light:} ;;
+            "") ;;
+            *) SINGLE=$part ;;
+        esac
+    done
+}
+
+hex_rgb() {
+    local hex=${1#\#}
+    hex=${hex:0:6}
+    if [[ ! "$hex" =~ ^[0-9a-fA-F]{6}$ ]]; then
+        printf '128 128 128'
+        return
+    fi
+    printf '%d %d %d' "0x${hex:0:2}" "0x${hex:2:2}" "0x${hex:4:2}"
+}
+
+theme_value() {
+    local file=$1 key=$2
+    sed -n "s/^[[:space:]]*$key[[:space:]]*=[[:space:]]*//p" "$file" | head -1 | tr -d '[:space:]'
+}
+
+theme_palette() {
+    local file=$1 index=$2
+    sed -n "s/^[[:space:]]*palette[[:space:]]*=[[:space:]]*$index=//p" "$file" | head -1 | tr -d '[:space:]'
+}
+
+preview() {
+    local name=$1 file bg fg
+    if ! file=$(theme_path "$name"); then
+        printf 'Theme not found: %s\n' "$name"
+        return
+    fi
+
+    bg=$(theme_value "$file" background)
+    fg=$(theme_value "$file" foreground)
+    [ -n "$bg" ] || bg='#000000'
+    [ -n "$fg" ] || fg='#ffffff'
+
+    local br g b fr fgg fb
+    read -r br g b <<<"$(hex_rgb "$bg")"
+    read -r fr fgg fb <<<"$(hex_rgb "$fg")"
+
+    printf '\033[1m%s\033[0m\n' "$name"
+    printf '%s\n' "$file"
+    printf '\n'
+    printf '\033[48;2;%s;%s;%sm\033[38;2;%s;%s;%sm  The quick brown fox jumps over the lazy dog  \033[0m\n' \
+        "$br" "$g" "$b" "$fr" "$fgg" "$fb"
+    printf '\033[48;2;%s;%s;%sm\033[38;2;%s;%s;%sm  0123456789  λ  ~/code  git:main                \033[0m\n' \
+        "$br" "$g" "$b" "$fr" "$fgg" "$fb"
+    printf '\n'
+
+    local i color r g2 b2
+    for i in $(seq 0 15); do
+        color=$(theme_palette "$file" "$i")
+        if [ -z "$color" ]; then
+            printf '  %2d  (not set)\n' "$i"
+            continue
+        fi
+        read -r r g2 b2 <<<"$(hex_rgb "$color")"
+        printf '  %2d  \033[48;2;%s;%s;%sm      \033[0m  %s\n' "$i" "$r" "$g2" "$b2" "$color"
+    done
+}
+
+write_theme() {
+    local value=$1 tmp
+    cp "$CONFIG" "$CONFIG.bak"
+    tmp=$(mktemp)
+    awk -v theme="$value" '
+        BEGIN { done = 0 }
+        /^[[:space:]]*theme[[:space:]]*=/ {
+            if (!done) {
+                print "theme = " theme
+                done = 1
+            }
+            next
+        }
+        { print }
+        END {
+            if (!done) print "theme = " theme
+        }
+    ' "$CONFIG" >"$tmp"
+    mv "$tmp" "$CONFIG"
+    printf 'theme = %s\n' "$value"
+    printf 'Saved to %s (backup: %s.bak)\n' "$CONFIG" "$CONFIG"
+    printf 'Reload Ghostty with Cmd+Shift+, (or restart it).\n'
+}
+
+set_theme() {
+    local slot=$1 theme=$2 value
+    read_current
+    if ! list_themes all | grep -Fxq "$theme"; then
+        printf 'Unknown theme: %s\n' "$theme" >&2
+        printf 'List themes with: ghostty-theme --list\n' >&2
+        exit 1
+    fi
+    case "$slot" in
+        dark)
+            DARK=$theme
+            if [ -n "$LIGHT" ]; then value="dark:$DARK,light:$LIGHT"; else value=$DARK; fi
+            ;;
+        light)
+            LIGHT=$theme
+            if [ -n "$DARK" ]; then value="dark:$DARK,light:$LIGHT"; else value=$LIGHT; fi
+            ;;
+        single)
+            value=$theme
+            ;;
+        *)
+            printf 'Unknown slot: %s\n' "$slot" >&2
+            exit 1
+            ;;
+    esac
+    write_theme "$value"
+}
+
+pick() {
+    read_current
+    local mode themes selected
+
+    if command -v fzf >/dev/null 2>&1; then
+        mode=$(printf 'dark\t%s\nlight\t%s\nsingle\t%s\n' \
+            "${DARK:-none}" "${LIGHT:-none}" "${SINGLE:-none}" \
+            | fzf --height=20% --reverse --delimiter='\t' --with-nth=1,2 \
+                --prompt='Ghostty slot> ' \
+                --header="Current: ${CURRENT_THEME:-none}") || exit 0
+        mode=${mode%%$'\t'*}
+    else
+        printf 'Which slot?\n'
+        select mode in dark light single; do
+            [ -n "${mode:-}" ] && break
+        done
+        [ -n "${mode:-}" ] || exit 0
+    fi
+
+    case "$mode" in
+        dark) themes=$(list_themes dark) ;;
+        light) themes=$(list_themes light) ;;
+        single) themes=$(list_themes all) ;;
+        *) exit 0 ;;
+    esac
+    [ -n "$themes" ] || { echo "No themes found." >&2; exit 1; }
+
+    if command -v fzf >/dev/null 2>&1; then
+        local preview_cmd
+        preview_cmd="$(printf '%q' "$SELF") --preview {}"
+        selected=$(printf '%s\n' "$themes" \
+            | fzf --ansi --height=85% --reverse \
+                --prompt="Ghostty $mode theme> " \
+                --header="Current: ${CURRENT_THEME:-none}" \
+                --preview="$preview_cmd" \
+                --preview-window=right:60%:wrap) || exit 0
+    else
+        IFS=$'\n'
+        printf 'Choose a %s theme:\n' "$mode"
+        select selected in $themes; do
+            [ -n "${selected:-}" ] && break
+        done
+        unset IFS
+        [ -n "${selected:-}" ] || exit 0
+    fi
+
+    set_theme "$mode" "$selected"
+}
+
+usage() {
+    sed -n '2,12p' "$SELF" | sed 's/^# \{0,1\}//'
+}
+
+case "${1:-}" in
+    "" | pick)
+        pick
+        ;;
+    --preview)
+        preview "${2:?missing theme name}"
+        ;;
+    --list)
+        list_themes "${2:-all}"
+        ;;
+    --current)
+        read_current
+        printf '%s\n' "${CURRENT_THEME:-<none>}"
+        ;;
+    dark | light | single)
+        [ $# -ge 2 ] || { usage; exit 1; }
+        set_theme "$1" "$2"
+        ;;
+    -h | --help | help)
+        usage
+        ;;
+    *)
+        printf 'Unknown argument: %s\n\n' "$1" >&2
+        usage >&2
+        exit 1
+        ;;
+esac

@@ -124,6 +124,7 @@ for scheme in unilight unidark univerylight univerydark uniblue unisand unipink 
 done
 test -f terminals/oh-my-zsh/proglang.zsh-theme
 test -f terminals/oh-my-zsh/proglang-ghostty.zsh-theme
+bash -n terminals/ghostty/theme-picker
 if command -v zsh >/dev/null 2>&1; then
     zsh -n terminals/oh-my-zsh/proglang-ghostty.zsh-theme
     for mode in dark light; do
