@@ -75,3 +75,21 @@ ZSH_THEME="proglang"
 
 The prompt uses ANSI colours, so it matches whichever Uni terminal scheme is
 active.
+
+For Ghostty, or any terminal where you want fixed 24-bit Uni colours instead of
+ANSI, copy `oh-my-zsh/proglang-ghostty.zsh-theme` as well and use:
+
+```zsh
+ZSH_THEME="proglang-ghostty"
+```
+
+This variant chooses Uni Dark or Uni Light from the macOS appearance (or
+`COLORFGBG` on other platforms). Force one with:
+
+```zsh
+export PROGLANG_GHOSTTY_MODE=dark   # or light
+```
+
+It keeps the same prompt layout as `proglang`, but uses explicit palette colours
+instead of terminal ANSI colours.
+

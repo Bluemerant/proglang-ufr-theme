@@ -123,6 +123,22 @@ for scheme in unilight unidark univerylight univerydark uniblue unisand unipink 
     done
 done
 test -f terminals/oh-my-zsh/proglang.zsh-theme
+test -f terminals/oh-my-zsh/proglang-ghostty.zsh-theme
+if command -v zsh >/dev/null 2>&1; then
+    zsh -n terminals/oh-my-zsh/proglang-ghostty.zsh-theme
+    for mode in dark light; do
+        user_color=$(PROGLANG_GHOSTTY_MODE=$mode zsh -fc \
+            'source terminals/oh-my-zsh/proglang-ghostty.zsh-theme; print -r -- $_pg_user')
+        case "$mode:$user_color" in
+            dark:#00a082 | light:#005f4d) ;;
+            *)
+                echo "unexpected $mode Ghostty prompt colour: $user_color" >&2
+                exit 1
+                ;;
+        esac
+    done
+fi
+python3 scripts/check-zsh-theme.py
 python3 - <<'PY'
 import glob, json, plistlib, tomllib
 

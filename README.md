@@ -405,8 +405,10 @@ Then install `dist/proglang-ufr-theme-jetbrains-0.1.0.zip` via
 ## Terminal themes
 
 `terminals/` contains generated schemes for Alacritty, Kitty, WezTerm, Ghostty,
-iTerm2, Windows Terminal, Xresources and Konsole, plus an oh-my-zsh prompt. See
-`terminals/README.md` for install steps. Regenerate with:
+iTerm2, Windows Terminal, Xresources and Konsole, plus two oh-my-zsh prompts:
+`proglang` (ANSI, follows any terminal theme) and `proglang-ghostty` (fixed
+24-bit Uni colours, auto Dark/Light). See `terminals/README.md` for install
+steps. Regenerate with:
 
 ```sh
 scripts/generate-terminals.sh
@@ -535,7 +537,8 @@ The `themePaths` output exposes the existing files by app and variant, for
 example `proglang-theme.themePaths.kitty.unilight`,
 `proglang-theme.themePaths.tmux.unidark`,
 `proglang-theme.themePaths.omp.unidark` or
-`proglang-theme.themePaths.zsh` for the prompt.
+`proglang-theme.themePaths.zsh` (ANSI prompt) or
+`proglang-theme.themePaths.zshGhostty` (fixed Uni colours).
 
 If you use Home Manager, pass the input to your home configuration and import
 `homeManagerModules.default` or any individual module (`ghostty`, `kitty`,
@@ -549,7 +552,7 @@ If you use Home Manager, pass the input to your home configuration and import
     ghostty = { enable = true; variant = "univerydark"; };
     kitty.enable = true;
     tmux.enable = true;
-    zsh.enable = true;
+    zsh = { enable = true; ghostty = true; };
     opencode.enable = true;
     neovim = { enable = true; variant = "unilight"; };
   };
@@ -560,8 +563,8 @@ Ghostty, Kitty and tmux link all four themes into your XDG config directory.
 Their Home Manager program modules select `unidark` by default. Set
 `variant = null` to choose in your own config, for example `theme = unidark`
 in Ghostty, `include proglang/unidark.conf` in Kitty, or your own `source-file`
-line for tmux. Zsh sources the existing prompt through
-`programs.zsh.initContent` when you manage Zsh with Home Manager. OpenCode
+line for tmux. Zsh sources the prompt through `programs.zsh.initContent`; set
+`ghostty = true` for the explicit-colour Ghostty variant. OpenCode
 exposes all themes in `/theme` by default, with an optional `variants` list to
 limit the choices. Neovim adds the plugin to `programs.neovim.plugins` and
 activates a colourscheme only if you set `variant`. Manage the applications

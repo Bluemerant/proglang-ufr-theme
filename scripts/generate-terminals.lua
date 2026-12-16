@@ -87,6 +87,12 @@ local function write(path, content)
     print("wrote " .. path)
 end
 
+local function fill(template, values)
+    return (template:gsub("@([A-Z_]+)@", function(key)
+        return values[key] or error("missing placeholder " .. key)
+    end))
+end
+
 local function alacritty(t, a, label)
     return ([[
 # %s — Alacritty
@@ -369,6 +375,91 @@ PROMPT='
 RPROMPT='%F{6}%D{%H:%M}%f'
 ]]
 
+local zsh_ghostty = [=[
+# proglang-ghostty.zsh-theme — explicit Uni Freiburg prompt for oh-my-zsh.
+#
+# Unlike proglang.zsh-theme, this variant uses 24-bit Uni colours instead of
+# terminal ANSI colours, so it keeps its look even when the Ghostty theme uses
+# a different palette. It picks Uni Dark or Uni Light automatically.
+#
+# Override the detection with:
+#   PROGLANG_GHOSTTY_MODE=dark   # or light
+
+setopt prompt_subst
+
+autoload -Uz add-zsh-hook vcs_info
+add-zsh-hook precmd _proglang_ghostty_colors
+add-zsh-hook precmd vcs_info
+add-zsh-hook precmd _proglang_ghostty_prompt
+
+_proglang_ghostty_mode() {
+    local mode="${PROGLANG_GHOSTTY_MODE:-}"
+    case "${mode:l}" in
+        dark | light)
+            print -r -- "${mode:l}"
+            return
+            ;;
+    esac
+
+    if [[ -n "${COLORFGBG:-}" ]]; then
+        local background="${COLORFGBG##*;}"
+        if [[ "$background" =~ '^[0-9]+$' ]]; then
+            if ((background >= 8)); then
+                print light
+            else
+                print dark
+            fi
+            return
+        fi
+    fi
+
+    if [[ "$OSTYPE" == darwin* ]] && command -v defaults >/dev/null 2>&1; then
+        if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
+            print dark
+        else
+            print light
+        fi
+        return
+    fi
+
+    print dark
+}
+
+_proglang_ghostty_colors() {
+    if [[ "$(_proglang_ghostty_mode)" == light ]]; then
+        typeset -g _pg_user='@LIGHT_USER@'
+        typeset -g _pg_host='@LIGHT_HOST@'
+        typeset -g _pg_path='@LIGHT_PATH@'
+        typeset -g _pg_git='@LIGHT_GIT@'
+        typeset -g _pg_ok='@LIGHT_OK@'
+        typeset -g _pg_error='@LIGHT_ERROR@'
+        typeset -g _pg_time='@LIGHT_TIME@'
+        typeset -g _pg_sep='@LIGHT_SEP@'
+    else
+        typeset -g _pg_user='@DARK_USER@'
+        typeset -g _pg_host='@DARK_HOST@'
+        typeset -g _pg_path='@DARK_PATH@'
+        typeset -g _pg_git='@DARK_GIT@'
+        typeset -g _pg_ok='@DARK_OK@'
+        typeset -g _pg_error='@DARK_ERROR@'
+        typeset -g _pg_time='@DARK_TIME@'
+        typeset -g _pg_sep='@DARK_SEP@'
+    fi
+
+    zstyle ':vcs_info:git:*' formats " %F{$_pg_git}(%b)%f"
+}
+
+_proglang_ghostty_prompt() {
+    PROMPT="
+%F{$_pg_user}%n%f%F{$_pg_sep}@%f%F{$_pg_host}%m%f %F{$_pg_path}%~%f\${vcs_info_msg_0_}
+%(?.%F{$_pg_ok}λ%f.%F{$_pg_error}λ%f) "
+    RPROMPT="%F{$_pg_time}%D{%H:%M}%f"
+}
+
+_proglang_ghostty_colors
+_proglang_ghostty_prompt
+]=]
+
 for _, name in ipairs(names) do
     local t = colors.solid(colors.get(name))
     local label = labels[name] or name
@@ -385,3 +476,27 @@ for _, name in ipairs(names) do
 end
 
 write(out .. "/oh-my-zsh/proglang.zsh-theme", zsh)
+
+local dark = colors.solid(colors.get("univerydark"))
+local light = colors.solid(colors.get("unilight"))
+write(
+    out .. "/oh-my-zsh/proglang-ghostty.zsh-theme",
+    fill(zsh_ghostty, {
+        DARK_USER = dark.ok,
+        DARK_HOST = dark.muted,
+        DARK_PATH = dark.number,
+        DARK_GIT = dark.preproc,
+        DARK_OK = dark.ok,
+        DARK_ERROR = dark.error,
+        DARK_TIME = dark.info,
+        DARK_SEP = dark.muted,
+        LIGHT_USER = p.gruen_text,
+        LIGHT_HOST = light.fg_dim,
+        LIGHT_PATH = light.number,
+        LIGHT_GIT = light.preproc,
+        LIGHT_OK = p.gruen_text,
+        LIGHT_ERROR = light.error,
+        LIGHT_TIME = light.info,
+        LIGHT_SEP = light.muted,
+    })
+)
