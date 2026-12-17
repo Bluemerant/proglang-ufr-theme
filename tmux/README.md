@@ -35,6 +35,28 @@ tmux source-file ~/.tmux.conf
 Use the matching terminal scheme from `terminals/` so the pane background and
 the status bar agree.
 
+### Images in Neovim
+
+If you use image.nvim inside tmux (the ProgLang dashboard logo, inline images in
+Markdown), tmux must pass Kitty graphics through to the outer terminal:
+
+```tmux
+set -g allow-passthrough on
+```
+
+and image.nvim should use Unicode placeholders:
+
+```lua
+require("image").setup({
+    backend = "kitty",
+    processor = "magick_cli",
+    kitty_method = "unicode-placeholders",
+})
+```
+
+Restart Neovim after enabling passthrough. `:checkhealth proglang_dashboard`
+reports a warning if tmux is running without it.
+
 ## Automatic switching with `uni-theme`
 
 On Linux, the desktop switcher links the active scheme to a fixed path. Add this

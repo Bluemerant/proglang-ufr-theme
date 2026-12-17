@@ -55,6 +55,18 @@ function M.check()
         vim.health.info("Works in Ghostty, Kitty and WezTerm; otherwise the text wordmark is used")
     end
 
+    if vim.env.TMUX then
+        local passthrough = vim.fn.system({ "tmux", "show", "-Apv", "allow-passthrough" })
+        passthrough = vim.fn.trim(passthrough or "")
+        if vim.v.shell_error == 0 and (passthrough == "on" or passthrough == "all") then
+            vim.health.ok("tmux allow-passthrough is enabled")
+        else
+            vim.health.warn("tmux is running but allow-passthrough is off — the image logo will not render")
+            vim.health.info("Add `set -g allow-passthrough on` to your tmux config, then restart Neovim")
+        end
+        vim.health.info("Inside tmux, use image.nvim with kitty_method = 'unicode-placeholders'")
+    end
+
     local dashboard = require("proglang_dashboard")
     local logo = dashboard.config.logo
     local needs_remote = false

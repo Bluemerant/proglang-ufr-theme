@@ -178,9 +178,23 @@ Features:
 {
     "3rd/image.nvim",
     build = false,
-    opts = { backend = "kitty", processor = "magick_cli" },
+    opts = {
+        backend = "kitty",
+        processor = "magick_cli",
+        -- Better compatibility in tmux and Ghostty.
+        kitty_method = "unicode-placeholders",
+    },
 }
 ```
+
+Inside tmux, images also need passthrough enabled:
+
+```tmux
+set -g allow-passthrough on
+```
+
+Restart Neovim after changing this. `:checkhealth proglang_dashboard` warns if
+tmux is running without passthrough.
 
 Only if you override `logo` with an `http(s)` URL do you also need `curl` and
 `rsvg-convert` (or ImageMagick) to fetch and rasterise the SVGs:
@@ -219,7 +233,9 @@ is missing. `:DashboardClearCache` removes downloaded/rasterised URL logos.
 ```
 
 `logo` accepts a local path, a runtime-path relative path, an `http(s)` URL, or
-`false` to disable the image.
+`false` to disable the image. Local SVG files work too: image.nvim rasterises
+them with ImageMagick. Remote SVGs are downloaded, rasterised and cached by the
+dashboard itself.
 
 Theme and colour providers:
 
